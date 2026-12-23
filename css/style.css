@@ -1,0 +1,64 @@
+body { background: #F4F4F0; color: #111827; font-family: 'Inter', system-ui, sans-serif; }
+h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
+.section-texture { position: relative; isolation: isolate; overflow: hidden; }
+.section-texture > .max-w-6xl,
+.section-texture > .max-w-4xl { position: relative; z-index: 1; }
+#tentang { background-color: #fff; border-block: 1px solid #D1D5DB; }
+#keahlian {
+  background-color: #F4F4F0;
+  background-image: radial-gradient(circle, rgba(17, 24, 39, .12) .7px, transparent .8px);
+  background-size: 24px 24px;
+}
+#proyek {
+  background-color: #fff;
+  background-image: radial-gradient(ellipse at 92% 6%, rgba(6, 95, 70, .045), transparent 34%);
+}
+#pengalaman { background-color: #EFEFEA; }
+#sertifikasi {
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, rgba(17, 24, 39, .035) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+#kontak {
+  background-color: #0F172A;
+  background-image: radial-gradient(ellipse at 88% 22%, rgba(6, 95, 70, .2), transparent 36%), linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+}
+.section-watermark {
+  position: absolute;
+  z-index: 0;
+  top: -.08em;
+  right: clamp(1rem, 5vw, 4rem);
+  color: #111827;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(7rem, 22vw, 18rem);
+  font-weight: 700;
+  line-height: .8;
+  opacity: .03;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-grid {
+  background-color: #F4F4F0;
+  background-image: radial-gradient(ellipse at 84% 18%, rgba(6, 95, 70, .10), transparent 38%), linear-gradient(rgba(17, 24, 39, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 24, 39, .04) 1px, transparent 1px);
+  background-position: right top, 0 0, 0 0;
+  background-size: auto, 40px 40px, 40px 40px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+.card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(17, 24, 39, .16); border-color: #065F46; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.show { opacity: 1; transform: none; }
+.filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: #065F46; transition: width .25s; }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-link.active { color: #111827; }
+.mobile-nav-link.active { color: #111827; font-weight: 700; border-left: 2px solid #065F46; padding-left: .625rem; }
+.timeline-line::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: #E2E8F0; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; opacity: 1; transform: none; }
+  .card-hover { transition: none; }
+}
