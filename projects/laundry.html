@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Studi kasus simulasi sistem antrean Pesona Laundry Express menggunakan ProModel.">
+    <title>Simulasi Antrean Laundry | Indra Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#111827',
+                        accent: '#065F46',
+                        slate2: '#4B5563',
+                        paper: '#F4F4F0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased bg-paper text-navy">
+
+    <header class="border-b border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-5">
+            <a href="../index.html"
+               class="text-sm font-semibold text-accent hover:underline">
+                ← Kembali ke Portfolio
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-16">
+
+        <section class="max-w-3xl mb-16">
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-4">
+                Project Case Study / 01
+            </p>
+
+            <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+                Simulasi Sistem Antrean Pesona Laundry Express
+            </h1>
+
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                Analisis sistem pelayanan menggunakan simulasi ProModel
+                untuk mengidentifikasi hambatan proses dan mengevaluasi
+                alternatif peningkatan kapasitas pelayanan.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-2 bg-white border rounded-full text-sm">ProModel</span>
+                <span class="px-4 py-2 bg-white border rounded-full text-sm">Discrete Event Simulation</span>
+                <span class="px-4 py-2 bg-white border rounded-full text-sm">Process Improvement</span>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-5 mb-16">
+
+            <div class="bg-white p-7 rounded-2xl border border-slate-200">
+                <p class="text-sm text-slate-500 mb-3">Pesanan selesai</p>
+                <p class="font-display text-3xl font-bold">8 → 16</p>
+                <p class="text-sm text-slate-500 mt-2">
+                    Peningkatan output simulasi sebesar 100%.
+                </p>
+            </div>
+
+            <div class="bg-white p-7 rounded-2xl border border-slate-200">
+                <p class="text-sm text-slate-500 mb-3">Waktu dalam sistem</p>
+                <p class="font-display text-3xl font-bold text-accent">
+                    169,72 → 141,52
+                </p>
+                <p class="text-sm text-slate-500 mt-2">
+                    Penurunan sebesar 16,6% berdasarkan output simulasi.
+                </p>
+            </div>
+
+            <div class="bg-white p-7 rounded-2xl border border-slate-200">
+                <p class="text-sm text-slate-500 mb-3">Waktu tertahan</p>
+                <p class="font-display text-3xl font-bold">
+                    67,64 → 47,32
+                </p>
+                <p class="text-sm text-slate-500 mt-2">
+                    Penurunan waktu tertahan dalam sistem.
+                </p>
+            </div>
+
+            <div class="bg-white p-7 rounded-2xl border border-slate-200">
+                <p class="text-sm text-slate-500 mb-3">Kapasitas mesin</p>
+                <p class="font-display text-3xl font-bold">2+1 → 3+2</p>
+                <p class="text-sm text-slate-500 mt-2">
+                    Mesin cuci dan mesin pengering.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="grid md:grid-cols-3 gap-10 mb-16">
+
+            <div class="md:col-span-1">
+                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                    01 / Background
+                </p>
+                <h2 class="font-display text-2xl font-bold">
+                    Latar Belakang
+                </h2>
+            </div>
+
+            <div class="md:col-span-2 text-slate-600 leading-relaxed">
+                <p>
+                    Proyek ini berfokus pada analisis sistem pelayanan
+                    Pesona Laundry Express. Simulasi digunakan untuk
+                    memahami aliran proses, mengidentifikasi hambatan,
+                    dan mengevaluasi kemungkinan peningkatan kapasitas
+                    fasilitas pelayanan.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="grid md:grid-cols-3 gap-10 mb-16">
+
+            <div>
+                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                    02 / Method
+                </p>
+                <h2 class="font-display text-2xl font-bold">
+                    Metodologi
+                </h2>
+            </div>
+
+            <div class="md:col-span-2">
+                <ol class="space-y-4 text-slate-600 leading-relaxed list-decimal pl-5">
+                    <li>Identifikasi sistem dan aliran pelayanan laundry.</li>
+                    <li>Pengumpulan data waktu proses dan aktivitas pelayanan.</li>
+                    <li>Pembuatan model simulasi menggunakan ProModel.</li>
+                    <li>Verifikasi dan validasi model.</li>
+                    <li>Pengujian skenario alternatif kapasitas fasilitas.</li>
+                    <li>Analisis perbandingan hasil simulasi.</li>
+                </ol>
+            </div>
+
+        </section>
+
+        <section class="grid md:grid-cols-3 gap-10 mb-16">
+
+            <div>
+                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                    03 / Improvement
+                </p>
+                <h2 class="font-display text-2xl font-bold">
+                    Skenario Usulan
+                </h2>
+            </div>
+
+            <div class="md:col-span-2 text-slate-600 leading-relaxed">
+                <p class="mb-4">
+                    Skenario usulan meningkatkan kapasitas mesin cuci
+                    dari 2 menjadi 3 unit dan mesin pengering dari
+                    1 menjadi 2 unit, dengan jumlah operator tetap
+                    sebanyak 3 orang.
+                </p>
+
+                <p>
+                    Perubahan ini ditujukan untuk mengurangi hambatan
+                    proses dan meningkatkan jumlah pesanan yang dapat
+                    diselesaikan dalam periode simulasi.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-7 md:p-10 mb-16">
+
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                04 / Evaluation
+            </p>
+
+            <h2 class="font-display text-2xl font-bold mb-5">
+                Evaluasi dan Keterbatasan
+            </h2>
+
+            <p class="text-slate-600 leading-relaxed">
+                Model menunjukkan hasil yang lebih baik pada beberapa
+                indikator setelah perubahan kapasitas. Namun, hasil
+                validasi waktu dalam sistem masih menunjukkan
+                perbedaan yang perlu diperhatikan. Oleh karena itu,
+                hasil simulasi digunakan sebagai evaluasi skenario
+                dan bukan sebagai jaminan kinerja aktual.
+            </p>
+
+        </section>
+
+<section class="mb-16">
+
+    <div class="mb-8">
+        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+            05 / Project Documentation
+        </p>
+        <h2 class="font-display text-3xl font-bold mb-3">
+            Dokumentasi Simulasi
+        </h2>
+        <p class="text-slate-600 leading-relaxed max-w-2xl">
+            Dokumentasi proses pemodelan dan pengujian skenario
+            sistem pelayanan Pesona Laundry Express menggunakan ProModel.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+        <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <img
+                src="../assets/projects/laundry/layout-existing.png"
+                alt="Layout simulasi kondisi existing"
+                class="w-full h-64 object-contain bg-slate-100 p-3"
+                loading="lazy"
+            >
+            <figcaption class="p-5">
+                <h3 class="font-bold mb-2">Layout Existing</h3>
+                <p class="text-sm text-slate-500">
+                    Model sistem awal sebelum penambahan kapasitas fasilitas.
+                </p>
+            </figcaption>
+        </figure>
+
+        <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <img
+                src="../assets/projects/laundry/output-existing.png"
+                alt="Output simulasi kondisi existing"
+                class="w-full h-64 object-contain bg-slate-100 p-3"
+                loading="lazy"
+            >
+            <figcaption class="p-5">
+                <h3 class="font-bold mb-2">Output Existing</h3>
+                <p class="text-sm text-slate-500">
+                    Hasil pengamatan model pada kondisi awal.
+                </p>
+            </figcaption>
+        </figure>
+
+        <figure class="md:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <img
+                src="../assets/projects/laundry/layout-proposed.png"
+                alt="Layout simulasi kondisi usulan"
+                class="w-full max-h-[500px] object-contain bg-slate-100 p-4"
+                loading="lazy"
+            >
+            <figcaption class="p-5">
+                <h3 class="font-bold mb-2">Layout Proposed</h3>
+                <p class="text-sm text-slate-500">
+                    Model setelah penambahan kapasitas mesin cuci
+                    dan mesin pengering.
+                </p>
+            </figcaption>
+        </figure>
+
+    </div>
+
+</section>
+
+        <footer class="border-t border-slate-200 pt-8">
+            <a href="../index.html"
+               class="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
+                ← Kembali melihat seluruh proyek
+            </a>
+            <p class="text-sm text-slate-400 mt-5">
+                © 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

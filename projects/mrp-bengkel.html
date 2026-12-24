@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Studi kasus penerapan Material Requirements Planning pada Bengkel Las M99.">
+    <title>MRP Bengkel Las M99 | Indra Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#111827',
+                        accent: '#065F46',
+                        paper: '#F4F4F0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased bg-paper text-navy">
+
+<header class="border-b border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-5">
+        <a href="../index.html" class="text-sm font-semibold text-accent hover:underline">
+            ← Kembali ke Portfolio
+        </a>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-16">
+
+    <!-- HERO -->
+    <section class="max-w-3xl mb-16">
+        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-4">
+            Project Case Study / 02
+        </p>
+
+        <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+            Perencanaan Kebutuhan Material Bengkel Las M99
+        </h1>
+
+        <p class="text-lg text-slate-600 leading-relaxed mb-8">
+            Penerapan Material Requirements Planning (MRP) untuk
+            merencanakan kebutuhan material dan mengevaluasi biaya
+            persediaan menggunakan beberapa teknik lot sizing.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-white border rounded-full text-sm">Material Requirements Planning</span>
+            <span class="px-4 py-2 bg-white border rounded-full text-sm">Inventory Control</span>
+            <span class="px-4 py-2 bg-white border rounded-full text-sm">Lot Sizing</span>
+        </div>
+    </section>
+
+    <!-- KEY METRICS -->
+    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+            <p class="text-sm text-slate-500 mb-3">Pengurangan biaya</p>
+            <p class="font-display text-3xl font-bold text-accent">24,2%</p>
+            <p class="text-sm text-slate-500 mt-2">Dibandingkan kondisi eksisting.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+            <p class="text-sm text-slate-500 mb-3">Penghematan biaya</p>
+            <p class="font-display text-2xl font-bold">Rp68.840</p>
+            <p class="text-sm text-slate-500 mt-2">Berdasarkan perhitungan laporan.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+            <p class="text-sm text-slate-500 mb-3">Frekuensi pemesanan</p>
+            <p class="font-display text-3xl font-bold">6 → 4</p>
+            <p class="text-sm text-slate-500 mt-2">Kondisi eksisting ke POQ.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+            <p class="text-sm text-slate-500 mb-3">Kejadian stockout</p>
+            <p class="font-display text-3xl font-bold text-accent">3 → 0</p>
+            <p class="text-sm text-slate-500 mt-2">Berdasarkan hasil perencanaan.</p>
+        </div>
+
+    </section>
+
+    <!-- BACKGROUND -->
+    <section class="grid md:grid-cols-3 gap-10 mb-16">
+        <div>
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                01 / Background
+            </p>
+            <h2 class="font-display text-2xl font-bold">Latar Belakang</h2>
+        </div>
+
+        <div class="md:col-span-2 text-slate-600 leading-relaxed">
+            <p>
+                Proyek ini membahas perencanaan persediaan bahan baku
+                pada Bengkel Las M99. Perencanaan kebutuhan material
+                diperlukan untuk membantu menentukan jumlah dan waktu
+                pemesanan agar kebutuhan produksi dapat dipenuhi
+                dengan biaya persediaan yang lebih efisien.
+            </p>
+        </div>
+    </section>
+
+    <!-- MATERIAL -->
+    <section class="grid md:grid-cols-3 gap-10 mb-16">
+        <div>
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                02 / Scope
+            </p>
+            <h2 class="font-display text-2xl font-bold">Ruang Lingkup</h2>
+        </div>
+
+        <div class="md:col-span-2">
+            <p class="text-slate-600 leading-relaxed mb-5">
+                Objek penelitian mencakup perencanaan material untuk
+                produk pagar besi dan teralis jendela/kanopi.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+                <div class="bg-white border rounded-xl p-4">Besi hollow</div>
+                <div class="bg-white border rounded-xl p-4">Plat besi</div>
+                <div class="bg-white border rounded-xl p-4">Elektroda las</div>
+                <div class="bg-white border rounded-xl p-4">Cat dasar</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="grid md:grid-cols-3 gap-10 mb-16">
+        <div>
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                03 / Method
+            </p>
+            <h2 class="font-display text-2xl font-bold">Metodologi MRP</h2>
+        </div>
+
+        <div class="md:col-span-2">
+            <p class="text-slate-600 leading-relaxed mb-5">
+                Perencanaan dilakukan melalui tahapan utama Material
+                Requirements Planning:
+            </p>
+
+            <ol class="space-y-3 list-decimal pl-5 text-slate-600 leading-relaxed">
+                <li>Menyusun Master Production Schedule (MPS).</li>
+                <li>Menyusun Bill of Materials (BOM).</li>
+                <li>Melakukan perhitungan kebutuhan bersih (netting).</li>
+                <li>Menentukan ukuran lot pemesanan (lot sizing).</li>
+                <li>Menentukan waktu pemesanan (offsetting).</li>
+                <li>Membandingkan total biaya persediaan setiap metode.</li>
+            </ol>
+
+            <div class="flex flex-wrap gap-3 mt-6">
+                <span class="bg-white border rounded-lg px-4 py-2 text-sm">L4L</span>
+                <span class="bg-white border rounded-lg px-4 py-2 text-sm">EOQ</span>
+                <span class="bg-white border rounded-lg px-4 py-2 text-sm">POQ</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- COST COMPARISON -->
+    <section class="mb-16">
+        <div class="mb-8">
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                04 / Quantitative Results
+            </p>
+            <h2 class="font-display text-3xl font-bold mb-3">
+                Perbandingan Biaya Persediaan
+            </h2>
+            <p class="text-slate-600">
+                Perbandingan kondisi eksisting dengan metode POQ.
+            </p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-100">
+                        <tr>
+                            <th class="p-5">Komponen Biaya</th>
+                            <th class="p-5">Eksisting</th>
+                            <th class="p-5">MRP-POQ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-5">Biaya pemesanan</td>
+                            <td class="p-5">Rp250.000</td>
+                            <td class="p-5">Rp150.000</td>
+                        </tr>
+                        <tr>
+                            <td class="p-5">Biaya penyimpanan</td>
+                            <td class="p-5">Rp34.940</td>
+                            <td class="p-5">Rp66.100</td>
+                        </tr>
+                        <tr class="font-bold bg-slate-50">
+                            <td class="p-5">Total biaya</td>
+                            <td class="p-5">Rp284.940</td>
+                            <td class="p-5 text-accent">Rp216.100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section class="grid md:grid-cols-3 gap-10 mb-16">
+        <div>
+            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+                05 / Analysis
+            </p>
+            <h2 class="font-display text-2xl font-bold">Hasil Analisis</h2>
+        </div>
+
+        <div class="md:col-span-2 text-slate-600 leading-relaxed space-y-4">
+            <p>
+                Berdasarkan perbandingan total biaya persediaan,
+                metode Period Order Quantity (POQ) menghasilkan
+                biaya terendah dibandingkan kondisi eksisting.
+            </p>
+
+            <p>
+                Total biaya persediaan pada kondisi eksisting sebesar
+                Rp284.940, sedangkan metode POQ menghasilkan total
+                biaya Rp216.100.
+            </p>
+
+            <p>
+                Dengan demikian, terdapat selisih biaya sebesar
+                Rp68.840 atau sekitar 24,2%. Hasil ini menunjukkan
+                bahwa POQ menjadi alternatif yang lebih ekonomis
+                berdasarkan data dan periode perencanaan penelitian.
+            </p>
+        </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-7 md:p-10 mb-16">
+        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
+            06 / Limitations
+        </p>
+
+        <h2 class="font-display text-2xl font-bold mb-5">
+            Batasan Penelitian
+        </h2>
+
+        <p class="text-slate-600 leading-relaxed">
+            Data penelitian menggunakan estimasi dan periode
+            perencanaan tiga minggu. Oleh karena itu, hasil perhitungan
+            merupakan evaluasi berdasarkan asumsi dan data yang
+            digunakan dalam penelitian, bukan jaminan penghematan
+            aktual pada seluruh periode operasional bengkel.
+        </p>
+    </section>
+
+    <footer class="border-t border-slate-200 pt-8">
+        <a href="../index.html" class="font-semibold text-accent hover:underline">
+            ← Kembali melihat seluruh proyek
+        </a>
+
+        <p class="text-sm text-slate-400 mt-5">
+            © 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio
+        </p>
+    </footer>
+
+</main>
+
+<!-- DOKUMENTASI PROYEK -->
+<section class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-8">
+      <p class="text-sm font-semibold text-blue-600 mb-2">DOKUMENTASI</p>
+      <h2 class="text-3xl font-bold text-gray-900">
+        Dokumentasi Penelitian
+      </h2>
+      <p class="text-gray-600 mt-3">
+        Dokumentasi proses perencanaan kebutuhan material
+        menggunakan metode Material Requirements Planning (MRP).
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/mrp/alur-mrp.png"
+             alt="Alur MRP"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Alur MRP</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/mrp/metodologi-penelitian.png"
+             alt="Metodologi Penelitian"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Metodologi Penelitian</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/mrp/perbandingan-biaya-per-bahan.png"
+             alt="Perbandingan Biaya per Bahan"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Perbandingan Biaya per Bahan</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/mrp/hasil-utama-perbandingan.png"
+             alt="Hasil Utama Perbandingan"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Hasil Utama Perbandingan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

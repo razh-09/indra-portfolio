@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Analisis ABC UMKM XY | Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- NAVIGATION -->
+  <nav class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="../index.html"
+         class="font-bold text-xl text-slate-900">
+        INDRA<span class="text-blue-600">.</span>
+      </a>
+
+      <a href="../index.html"
+         class="text-sm font-semibold text-slate-600 hover:text-blue-600">
+        ← Kembali ke Portfolio
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="gradient-bg text-white">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <p class="text-blue-300 font-semibold tracking-widest text-sm mb-4">
+        INVENTORY CONTROL PROJECT
+      </p>
+
+      <h1 class="text-3xl md:text-5xl font-bold leading-tight max-w-4xl">
+        Penerapan Analisis ABC dalam Pengendalian Persediaan
+        Bahan Baku pada UMKM XY
+      </h1>
+
+      <p class="text-slate-300 mt-6 max-w-3xl leading-relaxed">
+        Analisis klasifikasi bahan baku berdasarkan nilai pemakaian
+        untuk menentukan prioritas pengendalian persediaan pada
+        usaha bakery dan pastry.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mt-8">
+        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
+          ABC Analysis
+        </span>
+        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
+          Inventory Control
+        </span>
+        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
+          Pareto Principle
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="md:col-span-2">
+          <p class="text-blue-600 font-semibold text-sm mb-3">
+            PROJECT OVERVIEW
+          </p>
+
+          <h2 class="text-3xl font-bold mb-5">
+            Latar Belakang Proyek
+          </h2>
+
+          <p class="text-slate-600 leading-relaxed mb-4">
+            UMKM XY merupakan usaha bakery dan pastry dengan donat
+            sebagai produk utama. Pengadaan bahan baku sebelumnya
+            masih dilakukan berdasarkan perkiraan tanpa membedakan
+            tingkat prioritas pengawasan setiap bahan.
+          </p>
+
+          <p class="text-slate-600 leading-relaxed">
+            Kondisi tersebut dapat menyebabkan ketidakseimbangan
+            persediaan, seperti kekurangan bahan ketika permintaan
+            meningkat maupun kelebihan stok yang berisiko menimbulkan
+            pemborosan, terutama pada bahan yang mudah rusak.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200">
+          <h3 class="font-bold text-lg mb-5">Informasi Proyek</h3>
+
+          <div class="space-y-4 text-sm">
+            <div>
+              <p class="text-slate-400">Bidang</p>
+              <p class="font-semibold">Teknik Industri</p>
+            </div>
+
+            <div>
+              <p class="text-slate-400">Metode</p>
+              <p class="font-semibold">Analisis ABC</p>
+            </div>
+
+            <div>
+              <p class="text-slate-400">Objek Penelitian</p>
+              <p class="font-semibold">UMKM XY</p>
+            </div>
+
+            <div>
+              <p class="text-slate-400">Jumlah Material</p>
+              <p class="font-semibold">12 Jenis Bahan Baku</p>
+            </div>
+
+            <div>
+              <p class="text-slate-400">Lokasi Pengamatan</p>
+              <p class="font-semibold">Cabang A dan Cabang B</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH DATA -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="mb-10">
+        <p class="text-blue-600 font-semibold text-sm mb-3">
+          RESEARCH DATA
+        </p>
+
+        <h2 class="text-3xl font-bold">
+          Data Nilai Pemakaian Bahan Baku
+        </h2>
+
+        <p class="text-slate-600 mt-3">
+          Total nilai pemakaian bahan baku yang dianalisis
+          pada masing-masing cabang.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+          <p class="text-slate-500 text-sm font-semibold">
+            CABANG A
+          </p>
+
+          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+            Rp838.914.000
+          </h3>
+
+          <p class="text-slate-500 mt-3 text-sm">
+            Periode pengamatan 12 bulan
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
+          <p class="text-slate-500 text-sm font-semibold">
+            CABANG B
+          </p>
+
+          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
+            Rp241.079.715
+          </h3>
+
+          <p class="text-slate-500 mt-3 text-sm">
+            Periode pengamatan 5 bulan
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <p class="text-blue-600 font-semibold text-sm mb-3">
+        METHODOLOGY
+      </p>
+
+      <h2 class="text-3xl font-bold mb-5">
+        Metodologi Penelitian
+      </h2>
+
+      <p class="text-slate-600 leading-relaxed max-w-4xl mb-10">
+        Penelitian menggunakan pendekatan kuantitatif deskriptif
+        dengan metode analisis ABC berdasarkan prinsip Pareto.
+        Pengelompokan dilakukan dengan mempertimbangkan nilai
+        pemakaian setiap bahan baku selama periode pengamatan.
+      </p>
+
+      <div class="grid md:grid-cols-4 gap-5">
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200">
+          <div class="text-blue-600 font-bold text-2xl mb-4">01</div>
+          <h3 class="font-bold mb-2">Pengumpulan Data</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mengidentifikasi jumlah pemakaian dan harga beli
+            12 jenis bahan baku.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200">
+          <div class="text-blue-600 font-bold text-2xl mb-4">02</div>
+          <h3 class="font-bold mb-2">Perhitungan Nilai</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Menghitung nilai pemakaian berdasarkan jumlah
+            kebutuhan dikalikan harga per unit.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200">
+          <div class="text-blue-600 font-bold text-2xl mb-4">03</div>
+          <h3 class="font-bold mb-2">Klasifikasi ABC</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mengurutkan nilai pemakaian dan mengelompokkan
+            bahan ke dalam kelas A, B, dan C.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200">
+          <div class="text-blue-600 font-bold text-2xl mb-4">04</div>
+          <h3 class="font-bold mb-2">Rekomendasi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Menentukan prioritas pengawasan persediaan
+            berdasarkan hasil klasifikasi.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABC RESULTS -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <p class="text-blue-600 font-semibold text-sm mb-3">
+        ANALYSIS RESULTS
+      </p>
+
+      <h2 class="text-3xl font-bold mb-4">
+        Hasil Klasifikasi ABC
+      </h2>
+
+      <p class="text-slate-600 leading-relaxed mb-10 max-w-4xl">
+        Hasil penelitian menunjukkan pola klasifikasi yang identik
+        pada kedua cabang. Sebagian kecil jenis bahan baku menyerap
+        sebagian besar nilai pemakaian persediaan.
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="p-4 border-b">Kategori</th>
+              <th class="p-4 border-b">Jenis Bahan Baku</th>
+              <th class="p-4 border-b">Cabang A</th>
+              <th class="p-4 border-b">Cabang B</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td class="p-4 border-b font-bold text-blue-700">A</td>
+              <td class="p-4 border-b">
+                Tepung terigu segitiga dan tepung premium
+              </td>
+              <td class="p-4 border-b">71,3%</td>
+              <td class="p-4 border-b">72,1%</td>
+            </tr>
+
+            <tr>
+              <td class="p-4 border-b font-bold text-amber-600">B</td>
+              <td class="p-4 border-b">
+                Telur dan gula pasir
+              </td>
+              <td class="p-4 border-b">22,8%</td>
+              <td class="p-4 border-b">21,4%</td>
+            </tr>
+
+            <tr>
+              <td class="p-4 border-b font-bold text-emerald-600">C</td>
+              <td class="p-4 border-b">
+                Delapan jenis bahan baku lainnya
+              </td>
+              <td class="p-4 border-b">5,9%</td>
+              <td class="p-4 border-b">6,6%</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 mt-10">
+
+        <div class="bg-blue-50 rounded-xl p-6">
+          <p class="text-blue-700 font-bold text-2xl">2 Jenis</p>
+          <h3 class="font-bold mt-2">Kategori A</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Prioritas pengawasan tertinggi karena menyerap
+            nilai pemakaian terbesar.
+          </p>
+        </div>
+
+        <div class="bg-amber-50 rounded-xl p-6">
+          <p class="text-amber-700 font-bold text-2xl">2 Jenis</p>
+          <h3 class="font-bold mt-2">Kategori B</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Membutuhkan pengawasan berkala dengan
+            pengendalian yang cukup ketat.
+          </p>
+        </div>
+
+        <div class="bg-emerald-50 rounded-xl p-6">
+          <p class="text-emerald-700 font-bold text-2xl">8 Jenis</p>
+          <h3 class="font-bold mt-2">Kategori C</h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Memiliki nilai pemakaian relatif rendah
+            sehingga pengawasan dapat lebih sederhana.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <p class="text-blue-600 font-semibold text-sm mb-3">
+        INVENTORY CONTROL STRATEGY
+      </p>
+
+      <h2 class="text-3xl font-bold mb-5">
+        Rekomendasi Pengendalian Persediaan
+      </h2>
+
+      <p class="text-slate-600 leading-relaxed mb-10 max-w-4xl">
+        Strategi pengendalian disusun berdasarkan tingkat
+        kepentingan setiap kategori agar pengawasan persediaan
+        dapat dilakukan secara lebih terarah.
+      </p>
+
+      <div class="space-y-5">
+
+        <div class="bg-white border-l-4 border-blue-600 rounded-xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Kategori A — Pengawasan Harian</h3>
+          <p class="text-slate-600 mt-2 leading-relaxed">
+            Melakukan pencocokan stok harian dan pengawasan
+            intensif terhadap bahan baku utama, yaitu tepung
+            terigu segitiga dan tepung premium.
+          </p>
+        </div>
+
+        <div class="bg-white border-l-4 border-amber-500 rounded-xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Kategori B — Pengawasan Mingguan</h3>
+          <p class="text-slate-600 mt-2 leading-relaxed">
+            Melakukan pengecekan persediaan mingguan dan
+            menerapkan FIFO (First In, First Out), terutama
+            untuk telur dan gula pasir.
+          </p>
+        </div>
+
+        <div class="bg-white border-l-4 border-emerald-600 rounded-xl p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Kategori C — Pengawasan Bulanan</h3>
+          <p class="text-slate-600 mt-2 leading-relaxed">
+            Melakukan pengecekan stok secara bulanan terhadap
+            delapan bahan baku lainnya dengan prosedur
+            pengawasan yang lebih sederhana.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT IMPACT -->
+  <section class="py-16 px-6 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto">
+
+      <p class="text-blue-300 font-semibold text-sm mb-3">
+        PROJECT INSIGHTS
+      </p>
+
+      <h2 class="text-3xl font-bold mb-6">
+        Hasil dan Pembelajaran
+      </h2>
+
+      <p class="text-slate-300 leading-relaxed max-w-4xl">
+        Penelitian menunjukkan bahwa analisis ABC dapat digunakan
+        sebagai dasar untuk menentukan prioritas pengendalian
+        persediaan bahan baku. Kesamaan pola klasifikasi pada
+        kedua cabang memberikan gambaran bahwa prioritas
+        pengawasan dapat disusun berdasarkan struktur nilai
+        pemakaian bahan baku.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-10">
+
+        <div class="bg-white/10 rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-3">Kontribusi Proyek</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Memberikan dasar pengambilan keputusan dalam
+            menentukan bahan baku yang memerlukan perhatian
+            dan pengawasan lebih tinggi.
+          </p>
+        </div>
+
+        <div class="bg-white/10 rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-3">Kompetensi yang Dikembangkan</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Pengolahan data persediaan, analisis kuantitatif,
+            klasifikasi ABC, penerapan prinsip Pareto,
+            dan penyusunan rekomendasi pengendalian.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITATIONS -->
+  <section class="py-16 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <h2 class="text-2xl font-bold mb-5">
+        Batasan Penelitian
+      </h2>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
+        <ul class="list-disc pl-5 space-y-3 text-slate-700 leading-relaxed">
+          <li>
+            Periode pengamatan berbeda antara Cabang A (12 bulan)
+            dan Cabang B (5 bulan).
+          </li>
+          <li>
+            Klasifikasi hanya didasarkan pada nilai pemakaian
+            bahan baku dalam rupiah.
+          </li>
+          <li>
+            Frekuensi pemakaian, tingkat kekritisan, dan umur
+            simpan bahan belum dimasukkan ke dalam klasifikasi.
+          </li>
+          <li>
+            Rekomendasi pengendalian belum diuji secara langsung
+            dampaknya terhadap biaya persediaan.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DOCUMENTATION GALLERY -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+
+      <p class="text-blue-600 font-semibold text-sm mb-3">
+        DOCUMENTATION
+      </p>
+
+      <h2 class="text-3xl font-bold">
+        Dokumentasi Penelitian
+      </h2>
+
+      <p class="text-slate-600 mt-3 mb-10">
+        Dokumentasi metodologi, hasil klasifikasi ABC,
+        diagram Pareto, serta pembahasan penelitian.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="../assets/projects/pareto/01-metodologi-penelitian.png"
+               alt="Metodologi Penelitian"
+               class="w-full h-auto">
+          <p class="p-4 font-semibold">Metodologi Penelitian</p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png"
+               alt="Hasil Klasifikasi ABC"
+               class="w-full h-auto">
+          <p class="p-4 font-semibold">Hasil Klasifikasi ABC</p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png"
+               alt="Diagram Pareto dan Rekomendasi"
+               class="w-full h-auto">
+          <p class="p-4 font-semibold">Diagram Pareto dan Rekomendasi</p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png"
+               alt="Pembahasan dan Kesimpulan"
+               class="w-full h-auto">
+          <p class="p-4 font-semibold">Pembahasan dan Kesimpulan</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row
+                justify-between items-center gap-4">
+
+      <p class="text-sm">
+        © 2026 Indra — Industrial Engineering Portfolio
+      </p>
+
+      <a href="../index.html"
+         class="text-sm hover:text-white transition">
+        Kembali ke Halaman Utama ↑
+      </a>
+
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+<!-- DOKUMENTASI PROYEK PARETO -->
+<section class="py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-8">
+      <p class="text-sm font-semibold text-blue-600 mb-2">
+        DOKUMENTASI
+      </p>
+      <h2 class="text-3xl font-bold text-gray-900">
+        Dokumentasi Analisis ABC
+      </h2>
+      <p class="text-gray-600 mt-3">
+        Dokumentasi proses penelitian, klasifikasi bahan baku,
+        analisis Pareto, serta rekomendasi pengendalian persediaan
+        pada UMKM XY.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/pareto/01-metodologi-penelitian.png"
+             alt="Metodologi Penelitian"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Metodologi Penelitian</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png"
+             alt="Hasil Klasifikasi ABC"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Hasil Klasifikasi ABC</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png"
+             alt="Diagram Pareto dan Rekomendasi"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Diagram Pareto dan Rekomendasi</p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden shadow-lg">
+        <img src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png"
+             alt="Pembahasan dan Kesimpulan"
+             class="w-full h-auto">
+        <p class="p-4 font-semibold">Pembahasan dan Kesimpulan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
