@@ -1,600 +1,657 @@
-
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Analisis ABC UMKM XY | Portfolio</title>
+  <meta name="description" content="Studi kasus rekayasa industri: penerapan Analisis ABC dan prinsip Pareto dalam pengendalian persediaan bahan baku pada UMKM XY (Cabang A dan Cabang B).">
+  <title>Studi Kasus 03 — Analisis ABC UMKM XY | Indra Portfolio</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
 
-  <style>
-    html {
-      scroll-behavior: smooth;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#111827',
+            accent: '#065F46',
+            slate2: '#4B5563',
+            paper: '#F4F4F0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
     }
-
-    body {
-      font-family: Arial, sans-serif;
-    }
-
-    .gradient-bg {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    }
-  </style>
+  </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800">
+<body class="antialiased bg-paper text-navy">
 
-  <!-- NAVIGATION -->
-  <nav class="bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="../index.html"
-         class="font-bold text-xl text-slate-900">
-        INDRA<span class="text-blue-600">.</span>
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-300">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="../index.html#proyek" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Portofolio</span>
       </a>
-
-      <a href="../index.html"
-         class="text-sm font-semibold text-slate-600 hover:text-blue-600">
-        ← Kembali ke Portfolio
+      <span class="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-slate2">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        CASE STUDY 03 / 03
+      </span>
+      <a href="laundry.html" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline shrink-0">
+        <span>Studi 01</span>
+        <span aria-hidden="true">→</span>
       </a>
     </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="gradient-bg text-white">
-    <div class="max-w-6xl mx-auto px-6 py-20">
-      <p class="text-blue-300 font-semibold tracking-widest text-sm mb-4">
-        INVENTORY CONTROL PROJECT
-      </p>
-
-      <h1 class="text-3xl md:text-5xl font-bold leading-tight max-w-4xl">
-        Penerapan Analisis ABC dalam Pengendalian Persediaan
-        Bahan Baku pada UMKM XY
-      </h1>
-
-      <p class="text-slate-300 mt-6 max-w-3xl leading-relaxed">
-        Analisis klasifikasi bahan baku berdasarkan nilai pemakaian
-        untuk menentukan prioritas pengendalian persediaan pada
-        usaha bakery dan pastry.
-      </p>
-
-      <div class="flex flex-wrap gap-3 mt-8">
-        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
-          ABC Analysis
-        </span>
-        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
-          Inventory Control
-        </span>
-        <span class="bg-white/10 px-4 py-2 rounded-full text-sm">
-          Pareto Principle
-        </span>
+    <!-- SECTION NAV -->
+    <nav aria-label="Navigasi bagian studi kasus" class="border-t border-gray-200 bg-paper/90">
+      <div class="max-w-6xl mx-auto px-5 flex items-center gap-1 overflow-x-auto py-2 text-xs font-mono whitespace-nowrap">
+        <a href="#overview" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">01 Overview</a>
+        <a href="#problem" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">02 Problem</a>
+        <a href="#objectives" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">03 Objectives</a>
+        <a href="#methodology" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">04 Methodology</a>
+        <a href="#results" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">05 Results</a>
+        <a href="#recommendations" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">06 Recommendations</a>
+        <a href="#lessons" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">07 Lessons</a>
+        <a href="#documentation" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">08 Dokumentasi</a>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- PROJECT OVERVIEW -->
-  <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid md:grid-cols-3 gap-8">
+  <main>
 
-        <div class="md:col-span-2">
-          <p class="text-blue-600 font-semibold text-sm mb-3">
-            PROJECT OVERVIEW
+    <!-- HERO -->
+    <section class="hero-grid border-b border-gray-300 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-navy bg-white/80 border border-gray-300 px-3 py-1.5 rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            ENGINEERING CASE STUDY · 03 / PENGENDALIAN PERSEDIAAN
           </p>
-
-          <h2 class="text-3xl font-bold mb-5">
-            Latar Belakang Proyek
-          </h2>
-
-          <p class="text-slate-600 leading-relaxed mb-4">
-            UMKM XY merupakan usaha bakery dan pastry dengan donat
-            sebagai produk utama. Pengadaan bahan baku sebelumnya
-            masih dilakukan berdasarkan perkiraan tanpa membedakan
-            tingkat prioritas pengawasan setiap bahan.
+          <h1 class="mt-6 font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] text-navy">
+            Penerapan Analisis ABC dalam Pengendalian Persediaan Bahan Baku pada UMKM XY
+          </h1>
+          <p class="mt-5 text-base md:text-lg text-slate2 leading-relaxed max-w-2xl">
+            Klasifikasi 12 jenis bahan baku utama bakery dan pastry (produk donat) pada dua cabang menggunakan prinsip Pareto untuk menetapkan prioritas pengawasan persediaan secara proporsional.
           </p>
-
-          <p class="text-slate-600 leading-relaxed">
-            Kondisi tersebut dapat menyebabkan ketidakseimbangan
-            persediaan, seperti kekurangan bahan ketika permintaan
-            meningkat maupun kelebihan stok yang berisiko menimbulkan
-            pemborosan, terutama pada bahan yang mudah rusak.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200">
-          <h3 class="font-bold text-lg mb-5">Informasi Proyek</h3>
-
-          <div class="space-y-4 text-sm">
-            <div>
-              <p class="text-slate-400">Bidang</p>
-              <p class="font-semibold">Teknik Industri</p>
-            </div>
-
-            <div>
-              <p class="text-slate-400">Metode</p>
-              <p class="font-semibold">Analisis ABC</p>
-            </div>
-
-            <div>
-              <p class="text-slate-400">Objek Penelitian</p>
-              <p class="font-semibold">UMKM XY</p>
-            </div>
-
-            <div>
-              <p class="text-slate-400">Jumlah Material</p>
-              <p class="font-semibold">12 Jenis Bahan Baku</p>
-            </div>
-
-            <div>
-              <p class="text-slate-400">Lokasi Pengamatan</p>
-              <p class="font-semibold">Cabang A dan Cabang B</p>
-            </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">ABC Analysis</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Inventory Control</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Pareto Principle</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-sm text-accent">Usulan Kebijakan</span>
           </div>
         </div>
 
+        <!-- KEY METRICS STRIP -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Cabang A (12 Bulan)</p>
+            <p class="mt-2 font-display text-xl md:text-2xl font-bold text-navy tabular-nums">Rp838.914.000</p>
+            <p class="mt-1.5 text-xs text-slate2">Rata-rata Rp69,9 juta/bulan</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Cabang B (5 Bulan)</p>
+            <p class="mt-2 font-display text-xl md:text-2xl font-bold text-navy tabular-nums">Rp241.079.715</p>
+            <p class="mt-1.5 text-xs text-slate2">Rata-rata Rp48,2 juta/bulan</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Porsi Kelas A (Gabungan)</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-accent tabular-nums">71,48%</p>
+            <p class="mt-1.5 text-xs text-slate2">Hanya 4 dari 24 item (16,67%)</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Kelas A + B (Gabungan)</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">93,92%</p>
+            <p class="mt-1.5 text-xs text-slate2">8 dari 24 item (33,33%)</p>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-5 py-14 md:py-20 space-y-16 md:space-y-20">
+
+      <!-- 01. PROJECT OVERVIEW -->
+      <section id="overview" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">01 / PROJECT OVERVIEW</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Ringkasan Proyek</h2>
+        </div>
+        <div class="md:col-span-8 space-y-6">
+          <div class="text-slate2 leading-relaxed space-y-4 text-[15px]">
+            <p>
+              <strong>UMKM XY</strong> adalah usaha <em>bakery</em> dan <em>pastry</em> dengan donat sebagai produk utama. Kajian ini menelaah pemakaian <strong>12 jenis bahan baku utama</strong> pada dua lokasi pengamatan: <strong>Cabang A</strong> (12 bulan) dan <strong>Cabang B</strong> (5 bulan sejak <em>grand opening</em>).
+            </p>
+            <p>
+              Dengan pendekatan analisis ABC berbasis prinsip Pareto, penelitian memetakan bahan baku yang menyerap nilai investasi terbesar agar prioritas pengawasan dapat ditentukan berdasarkan data, bukan perkiraan.
+            </p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Objek Penelitian</p>
+              <p class="mt-1 font-semibold text-navy">UMKM XY (Bakery &amp; Pastry)</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Metode</p>
+              <p class="mt-1 font-semibold text-navy">Analisis ABC (Prinsip Pareto)</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Jumlah Material</p>
+              <p class="mt-1 font-semibold text-navy">12 jenis bahan baku / cabang</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Lokasi &amp; Periode</p>
+              <p class="mt-1 font-semibold text-navy">Cabang A (12 bln) · Cabang B (5 bln)</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Nilai Tertinggi</p>
+              <p class="mt-1 font-semibold text-navy">Tepung Terigu Segitiga</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Status Kajian</p>
+              <p class="mt-1 font-semibold text-accent">Usulan Kebijakan Kontrol</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 02. PROBLEM IDENTIFICATION -->
+      <section id="problem" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">02 / PROBLEM IDENTIFICATION</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Identifikasi Masalah</h2>
+        </div>
+        <div class="md:col-span-8 space-y-5 text-[15px] text-slate2 leading-relaxed">
+          <p>
+            Berdasarkan observasi di UMKM XY, pengadaan bahan baku masih dilakukan berdasarkan perkiraan kebutuhan produksi tanpa pembedaan prioritas pengawasan. Seluruh bahan baku diperlakukan sama meskipun nilai pemakaian dan dampaknya terhadap modal persediaan sangat berbeda.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Risiko Kekurangan Bahan</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Kekurangan satu jenis bahan baku utama seperti tepung langsung menghambat proses produksi donat ketika permintaan meningkat.
+              </p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Risiko Kelebihan &amp; Pemborosan</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Kelebihan stok menahan modal kerja dan berisiko menimbulkan pemborosan, terutama pada bahan baku yang mudah rusak (<em>perishable</em>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 03. PROJECT OBJECTIVES -->
+      <section id="objectives" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">03 / PROJECT OBJECTIVES</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Tujuan Proyek</h2>
+        </div>
+        <div class="md:col-span-8">
+          <ul class="space-y-3 text-[15px] text-slate2 leading-relaxed">
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T1</span>
+              <span>Mengklasifikasikan 12 jenis bahan baku di Cabang A dan Cabang B ke dalam kategori A, B, dan C berdasarkan nilai pemakaian rupiah.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T2</span>
+              <span>Membandingkan pola distribusi nilai pemakaian antar-cabang melalui diagram Pareto dan persentase kumulatif.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T3</span>
+              <span>Menyusun usulan kebijakan pengendalian persediaan yang proporsional untuk setiap kategori A, B, dan C serta pencatatan berbasis <em>spreadsheet</em>.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 04. METHODOLOGY -->
+      <section id="methodology" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">04 / METHODOLOGY</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Metodologi Penelitian</h2>
+          <p class="mt-3 text-sm text-slate2 leading-relaxed">
+            Pendekatan kuantitatif deskriptif dengan klasifikasi ABC berdasarkan persentase kumulatif nilai pemakaian (batas acuan pada laporan: A hingga 70–80%, B 81–95%, C 96–100%).
+          </p>
+        </div>
+        <div class="md:col-span-8">
+          <ol class="grid sm:grid-cols-2 gap-4">
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">01</span>
+              <h3 class="mt-2 font-bold text-navy">Pengumpulan Data</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mendata jenis, satuan ukuran, jumlah pemakaian, dan harga beli per satuan untuk 12 bahan baku di Cabang A dan Cabang B.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">02</span>
+              <h3 class="mt-2 font-bold text-navy">Perhitungan Nilai Pemakaian</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mengalikan jumlah pemakaian dengan harga per satuan, lalu menghitung persentase terhadap total nilai pemakaian tiap cabang.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">03</span>
+              <h3 class="mt-2 font-bold text-navy">Pengurutan &amp; Klasifikasi ABC</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mengurutkan bahan dari nilai terbesar ke terkecil, menghitung persentase kumulatif, lalu mengelompokkan ke kelas A, B, dan C.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">04</span>
+              <h3 class="mt-2 font-bold text-navy">Penentuan Prioritas Pengendalian</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Merumuskan frekuensi pemeriksaan, kebijakan pemesanan, serta usulan pencatatan data berbasis Microsoft Excel untuk tiap kategori.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 05. ANALYSIS & RESULTS -->
+      <section id="results" class="scroll-mt-32 space-y-10">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">05 / ANALYSIS &amp; RESULTS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Hasil Klasifikasi ABC &amp; Analisis Pareto</h2>
+          <p class="mt-3 text-[15px] text-slate2 leading-relaxed">
+            Kedua cabang menunjukkan pola klasifikasi yang konsisten: <strong>Tepung Terigu Segitiga</strong> dan <strong>Tepung Premium</strong> selalu berada di kelas A, <strong>Telur</strong> dan <strong>Gula Pasir</strong> di kelas B, serta 8 bahan pendukung lainnya di kelas C.
+          </p>
+        </div>
+
+        <!-- SUMMARY TABLE: GABUNGAN (TABEL 6) -->
+        <div>
+          <h3 class="font-bold text-navy text-lg mb-3">A. Rekapitulasi Gabungan Cabang A dan Cabang B (24 Item)</h3>
+          <div class="bg-white border border-gray-300 rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-paper border-b border-gray-300 font-mono text-[11px] uppercase tracking-wider text-slate2">
+                  <tr>
+                    <th class="px-5 py-3.5">Kelompok</th>
+                    <th class="px-4 py-3.5">Bahan Baku</th>
+                    <th class="px-4 py-3.5 text-right">Cabang A</th>
+                    <th class="px-4 py-3.5 text-right">Cabang B</th>
+                    <th class="px-4 py-3.5 text-right">Jml Jenis (Gabungan)</th>
+                    <th class="px-4 py-3.5 text-right">Nilai Investasi (Rp)</th>
+                    <th class="px-4 py-3.5 text-right">% Nilai</th>
+                    <th class="px-4 py-3.5 text-right">% Jenis</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 tabular-nums">
+                  <tr class="bg-emerald-50/60">
+                    <td class="px-5 py-3.5 font-mono font-bold text-accent">A</td>
+                    <td class="px-4 py-3.5 text-navy font-medium">Tepung terigu segitiga, tepung premium</td>
+                    <td class="px-4 py-3.5 text-right text-navy">71,3%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">72,1%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">4</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">771.949.750</td>
+                    <td class="px-4 py-3.5 text-right font-bold text-accent">71,48%</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">16,67%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-mono font-bold text-amber-700">B</td>
+                    <td class="px-4 py-3.5 text-navy font-medium">Telur, gula pasir</td>
+                    <td class="px-4 py-3.5 text-right text-navy">22,8%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">21,4%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">4</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">242.300.000</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">22,44%</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">16,67%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-mono font-bold text-slate2">C</td>
+                    <td class="px-4 py-3.5 text-navy font-medium">8 jenis bahan baku pendukung lainnya</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">5,9%</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">6,6%</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">16</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">65.743.965</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">6,09%</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">66,67%</td>
+                  </tr>
+                  <tr class="bg-paper font-bold">
+                    <td class="px-5 py-3.5 font-mono text-navy">Total</td>
+                    <td class="px-4 py-3.5 text-navy">Seluruh item kedua cabang</td>
+                    <td class="px-4 py-3.5 text-right text-navy">100%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">100%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">24</td>
+                    <td class="px-4 py-3.5 text-right text-navy">1.079.993.715</td>
+                    <td class="px-4 py-3.5 text-right text-navy">100%</td>
+                    <td class="px-4 py-3.5 text-right text-navy">100%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="mt-2.5 text-xs text-slate2">
+            Sumber: Tabel 6 pada dokumentasi penelitian (pembulatan persentase mengikuti angka pada laporan).
+          </p>
+        </div>
+
+        <!-- COLLAPSIBLE FULL TABLES FOR CABANG A & B -->
+        <div class="space-y-4">
+          <details class="bg-white border border-gray-300 rounded-md overflow-hidden group" open>
+            <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 bg-paper/70 hover:bg-paper transition font-bold text-navy text-sm sm:text-base">
+              <span>B. Rincian 12 Bahan Baku — Cabang A (Periode 12 Bulan)</span>
+              <span class="font-mono text-xs text-accent">Total Rp838.914.000</span>
+            </summary>
+            <div class="overflow-x-auto border-t border-gray-200">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-white border-b border-gray-200 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-slate2">
+                  <tr>
+                    <th class="px-4 py-3">No</th>
+                    <th class="px-4 py-3">Item Bahan</th>
+                    <th class="px-3 py-3">Satuan</th>
+                    <th class="px-3 py-3 text-right">Kebutuhan</th>
+                    <th class="px-3 py-3 text-right">Harga/unit</th>
+                    <th class="px-3 py-3 text-right">Total Harga</th>
+                    <th class="px-3 py-3 text-right">%</th>
+                    <th class="px-3 py-3 text-right">% Kumulatif</th>
+                    <th class="px-4 py-3 text-center">Kelas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 tabular-nums">
+                  <tr class="bg-emerald-50/40"><td class="px-4 py-2.5">1</td><td class="px-4 py-2.5 font-medium text-navy">Tepung Terigu Segitiga</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">1.200</td><td class="px-3 py-2.5 text-right">Rp286.500</td><td class="px-3 py-2.5 text-right font-semibold">Rp343.800.000</td><td class="px-3 py-2.5 text-right">41,0%</td><td class="px-3 py-2.5 text-right">41,0%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-accent">A</td></tr>
+                  <tr class="bg-emerald-50/40"><td class="px-4 py-2.5">2</td><td class="px-4 py-2.5 font-medium text-navy">Tepung Premium</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">960</td><td class="px-3 py-2.5 text-right">Rp265.000</td><td class="px-3 py-2.5 text-right font-semibold">Rp254.400.000</td><td class="px-3 py-2.5 text-right">30,3%</td><td class="px-3 py-2.5 text-right">71,3%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-accent">A</td></tr>
+                  <tr><td class="px-4 py-2.5">3</td><td class="px-4 py-2.5 font-medium text-navy">Telur</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">480</td><td class="px-3 py-2.5 text-right">Rp330.000</td><td class="px-3 py-2.5 text-right">Rp158.400.000</td><td class="px-3 py-2.5 text-right">18,9%</td><td class="px-3 py-2.5 text-right">90,2%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-amber-700">B</td></tr>
+                  <tr><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5 font-medium text-navy">Gula Pasir</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">1.800</td><td class="px-3 py-2.5 text-right">Rp18.000</td><td class="px-3 py-2.5 text-right">Rp32.400.000</td><td class="px-3 py-2.5 text-right">3,9%</td><td class="px-3 py-2.5 text-right">94,1%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-amber-700">B</td></tr>
+                  <tr><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5 text-slate2">Air</td><td class="px-3 py-2.5">Liter</td><td class="px-3 py-2.5 text-right">912</td><td class="px-3 py-2.5 text-right">Rp20.000</td><td class="px-3 py-2.5 text-right">Rp18.240.000</td><td class="px-3 py-2.5 text-right">2,2%</td><td class="px-3 py-2.5 text-right">96,2%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">6</td><td class="px-4 py-2.5 text-slate2">Margarin</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">360</td><td class="px-3 py-2.5 text-right">Rp30.000</td><td class="px-3 py-2.5 text-right">Rp10.800.000</td><td class="px-3 py-2.5 text-right">1,3%</td><td class="px-3 py-2.5 text-right">97,5%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">7</td><td class="px-4 py-2.5 text-slate2">Vanila Bubuk</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">60</td><td class="px-3 py-2.5 text-right">Rp128.000</td><td class="px-3 py-2.5 text-right">Rp7.680.000</td><td class="px-3 py-2.5 text-right">0,9%</td><td class="px-3 py-2.5 text-right">98,4%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">8</td><td class="px-4 py-2.5 text-slate2">Es Batu</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">1.200</td><td class="px-3 py-2.5 text-right">Rp4.000</td><td class="px-3 py-2.5 text-right">Rp4.800.000</td><td class="px-3 py-2.5 text-right">0,6%</td><td class="px-3 py-2.5 text-right">99,0%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">9</td><td class="px-4 py-2.5 text-slate2">Susu Indomilk Bubuk</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">84</td><td class="px-3 py-2.5 text-right">Rp33.000</td><td class="px-3 py-2.5 text-right">Rp2.772.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,3%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">10</td><td class="px-4 py-2.5 text-slate2">BI (Bakerine Plus)</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">48</td><td class="px-3 py-2.5 text-right">Rp49.000</td><td class="px-3 py-2.5 text-right">Rp2.352.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,6%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">11</td><td class="px-4 py-2.5 text-slate2">Ragi</td><td class="px-3 py-2.5">Pcs</td><td class="px-3 py-2.5 text-right">924</td><td class="px-3 py-2.5 text-right">Rp2.500</td><td class="px-3 py-2.5 text-right">Rp2.310.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,9%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">12</td><td class="px-4 py-2.5 text-slate2">Garam</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">48</td><td class="px-3 py-2.5 text-right">Rp20.000</td><td class="px-3 py-2.5 text-right">Rp960.000</td><td class="px-3 py-2.5 text-right">0,1%</td><td class="px-3 py-2.5 text-right">100,0%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr class="bg-paper font-bold"><td class="px-4 py-3" colspan="5">Total Cabang A</td><td class="px-3 py-3 text-right">Rp838.914.000</td><td class="px-3 py-3 text-right">100%</td><td class="px-3 py-3 text-right">—</td><td class="px-4 py-3 text-center">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="bg-white border border-gray-300 rounded-md overflow-hidden group">
+            <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 bg-paper/70 hover:bg-paper transition font-bold text-navy text-sm sm:text-base">
+              <span>C. Rincian 12 Bahan Baku — Cabang B (Periode 5 Bulan)</span>
+              <span class="font-mono text-xs text-accent">Total Rp241.079.715</span>
+            </summary>
+            <div class="overflow-x-auto border-t border-gray-200">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-white border-b border-gray-200 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-slate2">
+                  <tr>
+                    <th class="px-4 py-3">No</th>
+                    <th class="px-4 py-3">Item Bahan</th>
+                    <th class="px-3 py-3">Satuan</th>
+                    <th class="px-3 py-3 text-right">Kebutuhan</th>
+                    <th class="px-3 py-3 text-right">Harga/unit</th>
+                    <th class="px-3 py-3 text-right">Total Harga</th>
+                    <th class="px-3 py-3 text-right">%</th>
+                    <th class="px-3 py-3 text-right">% Kumulatif</th>
+                    <th class="px-4 py-3 text-center">Kelas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 tabular-nums">
+                  <tr class="bg-emerald-50/40"><td class="px-4 py-2.5">1</td><td class="px-4 py-2.5 font-medium text-navy">Tepung Terigu Segitiga</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">375</td><td class="px-3 py-2.5 text-right">Rp286.666</td><td class="px-3 py-2.5 text-right font-semibold">Rp107.499.750</td><td class="px-3 py-2.5 text-right">44,6%</td><td class="px-3 py-2.5 text-right">44,6%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-accent">A</td></tr>
+                  <tr class="bg-emerald-50/40"><td class="px-4 py-2.5">2</td><td class="px-4 py-2.5 font-medium text-navy">Tepung Premium</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">250</td><td class="px-3 py-2.5 text-right">Rp265.000</td><td class="px-3 py-2.5 text-right font-semibold">Rp66.250.000</td><td class="px-3 py-2.5 text-right">27,5%</td><td class="px-3 py-2.5 text-right">72,1%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-accent">A</td></tr>
+                  <tr><td class="px-4 py-2.5">3</td><td class="px-4 py-2.5 font-medium text-navy">Telur</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">150</td><td class="px-3 py-2.5 text-right">Rp260.000</td><td class="px-3 py-2.5 text-right">Rp39.000.000</td><td class="px-3 py-2.5 text-right">16,2%</td><td class="px-3 py-2.5 text-right">88,2%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-amber-700">B</td></tr>
+                  <tr><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5 font-medium text-navy">Gula Pasir</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">500</td><td class="px-3 py-2.5 text-right">Rp25.000</td><td class="px-3 py-2.5 text-right">Rp12.500.000</td><td class="px-3 py-2.5 text-right">5,2%</td><td class="px-3 py-2.5 text-right">93,4%</td><td class="px-4 py-2.5 text-center font-mono font-bold text-amber-700">B</td></tr>
+                  <tr><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5 text-slate2">Air</td><td class="px-3 py-2.5">Liter</td><td class="px-3 py-2.5 text-right">380</td><td class="px-3 py-2.5 text-right">Rp20.000</td><td class="px-3 py-2.5 text-right">Rp7.600.000</td><td class="px-3 py-2.5 text-right">3,2%</td><td class="px-3 py-2.5 text-right">96,6%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">6</td><td class="px-4 py-2.5 text-slate2">Vanila Bubuk</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">15</td><td class="px-3 py-2.5 text-right">Rp146.666</td><td class="px-3 py-2.5 text-right">Rp2.199.990</td><td class="px-3 py-2.5 text-right">0,9%</td><td class="px-3 py-2.5 text-right">97,5%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">7</td><td class="px-4 py-2.5 text-slate2">Es Batu</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">500</td><td class="px-3 py-2.5 text-right">Rp4.000</td><td class="px-3 py-2.5 text-right">Rp2.000.000</td><td class="px-3 py-2.5 text-right">0,8%</td><td class="px-3 py-2.5 text-right">98,3%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">8</td><td class="px-4 py-2.5 text-slate2">Margarin</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">75</td><td class="px-3 py-2.5 text-right">Rp17.133</td><td class="px-3 py-2.5 text-right">Rp1.284.975</td><td class="px-3 py-2.5 text-right">0,5%</td><td class="px-3 py-2.5 text-right">98,9%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">9</td><td class="px-4 py-2.5 text-slate2">Ragi</td><td class="px-3 py-2.5">Pcs</td><td class="px-3 py-2.5 text-right">330</td><td class="px-3 py-2.5 text-right">Rp2.500</td><td class="px-3 py-2.5 text-right">Rp825.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,2%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">10</td><td class="px-4 py-2.5 text-slate2">Susu Indomilk Bubuk</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">25</td><td class="px-3 py-2.5 text-right">Rp31.400</td><td class="px-3 py-2.5 text-right">Rp785.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,5%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">11</td><td class="px-4 py-2.5 text-slate2">BI (Bakerine Plus)</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">15</td><td class="px-3 py-2.5 text-right">Rp49.000</td><td class="px-3 py-2.5 text-right">Rp735.000</td><td class="px-3 py-2.5 text-right">0,3%</td><td class="px-3 py-2.5 text-right">99,8%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr><td class="px-4 py-2.5">12</td><td class="px-4 py-2.5 text-slate2">Garam</td><td class="px-3 py-2.5">Kg</td><td class="px-3 py-2.5 text-right">20</td><td class="px-3 py-2.5 text-right">Rp20.000</td><td class="px-3 py-2.5 text-right">Rp400.000</td><td class="px-3 py-2.5 text-right">0,2%</td><td class="px-3 py-2.5 text-right">100,0%</td><td class="px-4 py-2.5 text-center font-mono text-slate2">C</td></tr>
+                  <tr class="bg-paper font-bold"><td class="px-4 py-3" colspan="5">Total Cabang B</td><td class="px-3 py-3 text-right">Rp241.079.715</td><td class="px-3 py-3 text-right">100%</td><td class="px-3 py-3 text-right">—</td><td class="px-4 py-3 text-center">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white border border-gray-300 rounded-md p-6">
+            <h3 class="font-bold text-navy text-lg">Konsistensi Lintas Cabang</h3>
+            <p class="mt-3 text-sm text-slate2 leading-relaxed">
+              Meskipun Cabang A (rata-rata Rp69,9 juta/bulan) dan Cabang B (rata-rata Rp48,2 juta/bulan) berbeda volume produksi dan lama operasi, <strong>komposisi kelas A, B, dan C keduanya identik</strong>. Hal ini menunjukkan bahwa struktur nilai pemakaian lebih ditentukan oleh resep produk sehingga standar pengawasan gudang berpotensi diseragamkan.
+            </p>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-md p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-800">Batasan Penelitian</p>
+            <h3 class="mt-1 font-bold text-navy text-lg">Hal yang Belum Tercakup</h3>
+            <ul class="mt-2 list-disc pl-5 space-y-1.5 text-sm text-slate2 leading-relaxed">
+              <li>Periode pengamatan berbeda (Cabang A 12 bulan; Cabang B 5 bulan).</li>
+              <li>Klasifikasi hanya memakai nilai pemakaian dalam rupiah (belum memasukkan frekuensi pemakaian, tingkat kekritisan, atau umur simpan).</li>
+              <li>Kebijakan pengendalian <strong>belum diuji langsung dampaknya</strong> terhadap biaya persediaan aktual.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 06. RECOMMENDATIONS -->
+      <section id="recommendations" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">06 / RECOMMENDATIONS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Rekomendasi Pengendalian</h2>
+        </div>
+        <div class="md:col-span-8 space-y-4">
+          <div class="bg-white border-l-4 border-accent border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Kategori A · Pengawasan Sangat Ketat</p>
+            <h3 class="mt-1 font-bold text-navy">Stock Opname Harian (Tepung Terigu Segitiga &amp; Tepung Premium)</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Cocokkan stok fisik dengan catatan masuk/keluar setiap hari seusai jam operasional dan jadwalkan pemesanan sesuai rata-rata kebutuhan produksi.
+            </p>
+          </div>
+          <div class="bg-white border-l-4 border-amber-500 border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-amber-700">Kategori B · Pengawasan Sedang</p>
+            <h3 class="mt-1 font-bold text-navy">Pengecekan Mingguan &amp; FIFO (Telur &amp; Gula Pasir)</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Pesan sesuai pemakaian mingguan, terapkan aturan <strong>FIFO</strong> (<em>First In, First Out</em>) terutama pada telur melalui penataan rak baki telur, dan pesan ulang gula sebelum mendekati batas aman.
+            </p>
+          </div>
+          <div class="bg-white border-l-4 border-navy border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Kategori C · Pengawasan Longgar</p>
+            <h3 class="mt-1 font-bold text-navy">Pengecekan Bulanan &amp; Pencatatan Sederhana (8 Bahan Lainnya)</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Bahan tahan lama dapat dibeli untuk kebutuhan satu bulan atau lebih agar frekuensi pesan berkurang, sedangkan ragi, margarin, susu bubuk, air, dan es batu tetap menyesuaikan masa simpan serta kebutuhan produksi.
+            </p>
+          </div>
+          <div class="bg-paper border border-gray-300 rounded-md p-5">
+            <h3 class="font-bold text-navy text-sm">Digitalisasi Pencatatan &amp; Arah Pengembangan</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Usulan pendukung meliputi peralihan bertahap dari pencatatan manual ke <em>spreadsheet</em> (Excel) agar lebih terstruktur. Kajian lanjutan dapat menggabungkan ABC dengan EOQ, <em>safety stock</em>, dan <em>reorder point</em> pada periode data yang sama antar-cabang.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-slate2 pt-1">
+            Catatan: Kebijakan di atas adalah usulan dari hasil penelitian dan belum diklaim telah diterapkan pada operasional UMKM XY.
+          </p>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 07. LESSONS LEARNED -->
+      <section id="lessons" class="scroll-mt-32 bg-navy text-white rounded-md p-7 md:p-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">07 / LESSONS LEARNED</p>
+        <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold">Pembelajaran &amp; Refleksi Rekayasa</h2>
+        <div class="mt-7 grid md:grid-cols-3 gap-6">
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Fokus pada Item Berdampak Besar</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Prinsip Pareto membantu memusatkan pengawasan ketat pada 16,67% jenis bahan (4 dari 24 item) yang menyerap 71,48% nilai persediaan tanpa membuang tenaga pada item bernilai kecil.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Konteks Umur Simpan Tetap Penting</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Nilai rupiah bukan satu-satunya pertimbangan: bahan kelas B atau C yang mudah rusak tetap memerlukan perhatian pada masa simpan dan aturan FIFO.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Kompetensi yang Diterapkan</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Pengolahan data persediaan, analisis kuantitatif, klasifikasi ABC, visualisasi diagram Pareto, dan penyusunan usulan kebijakan pengendalian berbasis data.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. DOCUMENTATION GALLERY -->
+      <section id="documentation" class="scroll-mt-32">
+        <div class="mb-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">08 / DOCUMENTATION</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Dokumentasi Laporan Penelitian</h2>
+          <p class="mt-2 text-sm text-slate2 leading-relaxed max-w-2xl">
+            Klik halaman dokumentasi mana pun untuk memperbesar dan membaca rincian tabel, diagram Pareto, serta pembahasan lengkap.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/pareto/01-metodologi-penelitian.png" data-caption="Halaman 1: Metodologi penelitian, diagram alir perancangan pengendalian persediaan, dan Tabel 3 rekapitulasi nilai pemakaian Cabang A & B.">
+              <img src="../assets/projects/pareto/01-metodologi-penelitian.png" alt="Halaman dokumentasi metodologi penelitian dan rekapitulasi data UMKM XY" class="w-full h-80 object-cover object-top transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Dokumentasi 01</p>
+              <h3 class="mt-1 font-bold text-navy">Metodologi &amp; Rekapitulasi Data</h3>
+              <p class="mt-1.5 text-sm text-slate2">Diagram alir penelitian serta ringkasan nilai pemakaian bahan baku kedua cabang.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png" data-caption="Halaman 2: Tabel 4 (Cabang A), Tabel 5 (Cabang B), dan Tabel 6 rekapitulasi gabungan pengelompokan kategori bahan baku berdasarkan analisis ABC.">
+              <img src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png" alt="Halaman dokumentasi tabel hasil klasifikasi ABC Cabang A, Cabang B, dan gabungan" class="w-full h-80 object-cover object-top transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Dokumentasi 02</p>
+              <h3 class="mt-1 font-bold text-navy">Hasil Klasifikasi ABC</h3>
+              <p class="mt-1.5 text-sm text-slate2">Tabel lengkap 12 bahan baku Cabang A, 12 bahan baku Cabang B, dan rekap gabungan 24 item.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png" data-caption="Halaman 3: Gambar 2 Diagram Pareto nilai pemakaian bahan baku Cabang A dan B serta Tabel 7 prioritas dan kebijakan pengendalian persediaan.">
+              <img src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png" alt="Halaman dokumentasi Diagram Pareto Cabang A dan B serta rekomendasi kebijakan pengendalian" class="w-full h-80 object-cover object-top transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Dokumentasi 03</p>
+              <h3 class="mt-1 font-bold text-navy">Diagram Pareto &amp; Rekomendasi</h3>
+              <p class="mt-1.5 text-sm text-slate2">Visualisasi distribusi Pareto kedua cabang dan matriks prioritas pengendalian per kelas.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png" data-caption="Halaman 4: Pembahasan konsistensi lintas cabang, implikasi pengembangan usaha, kesimpulan, keterbatasan penelitian, dan daftar rujukan.">
+              <img src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png" alt="Halaman dokumentasi pembahasan, kesimpulan, dan keterbatasan penelitian" class="w-full h-80 object-cover object-top transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Dokumentasi 04</p>
+              <h3 class="mt-1 font-bold text-navy">Pembahasan &amp; Kesimpulan</h3>
+              <p class="mt-1.5 text-sm text-slate2">Sintesis hasil, konsistensi antar-cabang, keterbatasan studi, dan rekomendasi riset lanjutan.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CASE STUDY NAVIGATION -->
+      <div class="border-t border-gray-300 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <a href="mrp-bengkel.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+          <span aria-hidden="true">←</span> Studi Kasus 02: MRP Bengkel Las M99
+        </a>
+        <a href="../index.html#proyek" class="inline-flex items-center gap-2 bg-navy hover:bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition">
+          Kembali ke Portofolio Utama <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+
     </div>
-  </section>
-
-  <!-- RESEARCH DATA -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-
-      <div class="mb-10">
-        <p class="text-blue-600 font-semibold text-sm mb-3">
-          RESEARCH DATA
-        </p>
-
-        <h2 class="text-3xl font-bold">
-          Data Nilai Pemakaian Bahan Baku
-        </h2>
-
-        <p class="text-slate-600 mt-3">
-          Total nilai pemakaian bahan baku yang dianalisis
-          pada masing-masing cabang.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-          <p class="text-slate-500 text-sm font-semibold">
-            CABANG A
-          </p>
-
-          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
-            Rp838.914.000
-          </h3>
-
-          <p class="text-slate-500 mt-3 text-sm">
-            Periode pengamatan 12 bulan
-          </p>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-          <p class="text-slate-500 text-sm font-semibold">
-            CABANG B
-          </p>
-
-          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mt-3">
-            Rp241.079.715
-          </h3>
-
-          <p class="text-slate-500 mt-3 text-sm">
-            Periode pengamatan 5 bulan
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODOLOGY -->
-  <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-
-      <p class="text-blue-600 font-semibold text-sm mb-3">
-        METHODOLOGY
-      </p>
-
-      <h2 class="text-3xl font-bold mb-5">
-        Metodologi Penelitian
-      </h2>
-
-      <p class="text-slate-600 leading-relaxed max-w-4xl mb-10">
-        Penelitian menggunakan pendekatan kuantitatif deskriptif
-        dengan metode analisis ABC berdasarkan prinsip Pareto.
-        Pengelompokan dilakukan dengan mempertimbangkan nilai
-        pemakaian setiap bahan baku selama periode pengamatan.
-      </p>
-
-      <div class="grid md:grid-cols-4 gap-5">
-
-        <div class="bg-white p-6 rounded-xl border border-slate-200">
-          <div class="text-blue-600 font-bold text-2xl mb-4">01</div>
-          <h3 class="font-bold mb-2">Pengumpulan Data</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Mengidentifikasi jumlah pemakaian dan harga beli
-            12 jenis bahan baku.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl border border-slate-200">
-          <div class="text-blue-600 font-bold text-2xl mb-4">02</div>
-          <h3 class="font-bold mb-2">Perhitungan Nilai</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Menghitung nilai pemakaian berdasarkan jumlah
-            kebutuhan dikalikan harga per unit.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl border border-slate-200">
-          <div class="text-blue-600 font-bold text-2xl mb-4">03</div>
-          <h3 class="font-bold mb-2">Klasifikasi ABC</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Mengurutkan nilai pemakaian dan mengelompokkan
-            bahan ke dalam kelas A, B, dan C.
-          </p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl border border-slate-200">
-          <div class="text-blue-600 font-bold text-2xl mb-4">04</div>
-          <h3 class="font-bold mb-2">Rekomendasi</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Menentukan prioritas pengawasan persediaan
-            berdasarkan hasil klasifikasi.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABC RESULTS -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-
-      <p class="text-blue-600 font-semibold text-sm mb-3">
-        ANALYSIS RESULTS
-      </p>
-
-      <h2 class="text-3xl font-bold mb-4">
-        Hasil Klasifikasi ABC
-      </h2>
-
-      <p class="text-slate-600 leading-relaxed mb-10 max-w-4xl">
-        Hasil penelitian menunjukkan pola klasifikasi yang identik
-        pada kedua cabang. Sebagian kecil jenis bahan baku menyerap
-        sebagian besar nilai pemakaian persediaan.
-      </p>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-
-          <thead>
-            <tr class="bg-slate-100">
-              <th class="p-4 border-b">Kategori</th>
-              <th class="p-4 border-b">Jenis Bahan Baku</th>
-              <th class="p-4 border-b">Cabang A</th>
-              <th class="p-4 border-b">Cabang B</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td class="p-4 border-b font-bold text-blue-700">A</td>
-              <td class="p-4 border-b">
-                Tepung terigu segitiga dan tepung premium
-              </td>
-              <td class="p-4 border-b">71,3%</td>
-              <td class="p-4 border-b">72,1%</td>
-            </tr>
-
-            <tr>
-              <td class="p-4 border-b font-bold text-amber-600">B</td>
-              <td class="p-4 border-b">
-                Telur dan gula pasir
-              </td>
-              <td class="p-4 border-b">22,8%</td>
-              <td class="p-4 border-b">21,4%</td>
-            </tr>
-
-            <tr>
-              <td class="p-4 border-b font-bold text-emerald-600">C</td>
-              <td class="p-4 border-b">
-                Delapan jenis bahan baku lainnya
-              </td>
-              <td class="p-4 border-b">5,9%</td>
-              <td class="p-4 border-b">6,6%</td>
-            </tr>
-          </tbody>
-
-        </table>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5 mt-10">
-
-        <div class="bg-blue-50 rounded-xl p-6">
-          <p class="text-blue-700 font-bold text-2xl">2 Jenis</p>
-          <h3 class="font-bold mt-2">Kategori A</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Prioritas pengawasan tertinggi karena menyerap
-            nilai pemakaian terbesar.
-          </p>
-        </div>
-
-        <div class="bg-amber-50 rounded-xl p-6">
-          <p class="text-amber-700 font-bold text-2xl">2 Jenis</p>
-          <h3 class="font-bold mt-2">Kategori B</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Membutuhkan pengawasan berkala dengan
-            pengendalian yang cukup ketat.
-          </p>
-        </div>
-
-        <div class="bg-emerald-50 rounded-xl p-6">
-          <p class="text-emerald-700 font-bold text-2xl">8 Jenis</p>
-          <h3 class="font-bold mt-2">Kategori C</h3>
-          <p class="text-sm text-slate-600 mt-2">
-            Memiliki nilai pemakaian relatif rendah
-            sehingga pengawasan dapat lebih sederhana.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- RECOMMENDATIONS -->
-  <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-
-      <p class="text-blue-600 font-semibold text-sm mb-3">
-        INVENTORY CONTROL STRATEGY
-      </p>
-
-      <h2 class="text-3xl font-bold mb-5">
-        Rekomendasi Pengendalian Persediaan
-      </h2>
-
-      <p class="text-slate-600 leading-relaxed mb-10 max-w-4xl">
-        Strategi pengendalian disusun berdasarkan tingkat
-        kepentingan setiap kategori agar pengawasan persediaan
-        dapat dilakukan secara lebih terarah.
-      </p>
-
-      <div class="space-y-5">
-
-        <div class="bg-white border-l-4 border-blue-600 rounded-xl p-6 shadow-sm">
-          <h3 class="font-bold text-lg">Kategori A — Pengawasan Harian</h3>
-          <p class="text-slate-600 mt-2 leading-relaxed">
-            Melakukan pencocokan stok harian dan pengawasan
-            intensif terhadap bahan baku utama, yaitu tepung
-            terigu segitiga dan tepung premium.
-          </p>
-        </div>
-
-        <div class="bg-white border-l-4 border-amber-500 rounded-xl p-6 shadow-sm">
-          <h3 class="font-bold text-lg">Kategori B — Pengawasan Mingguan</h3>
-          <p class="text-slate-600 mt-2 leading-relaxed">
-            Melakukan pengecekan persediaan mingguan dan
-            menerapkan FIFO (First In, First Out), terutama
-            untuk telur dan gula pasir.
-          </p>
-        </div>
-
-        <div class="bg-white border-l-4 border-emerald-600 rounded-xl p-6 shadow-sm">
-          <h3 class="font-bold text-lg">Kategori C — Pengawasan Bulanan</h3>
-          <p class="text-slate-600 mt-2 leading-relaxed">
-            Melakukan pengecekan stok secara bulanan terhadap
-            delapan bahan baku lainnya dengan prosedur
-            pengawasan yang lebih sederhana.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECT IMPACT -->
-  <section class="py-16 px-6 bg-slate-900 text-white">
-    <div class="max-w-6xl mx-auto">
-
-      <p class="text-blue-300 font-semibold text-sm mb-3">
-        PROJECT INSIGHTS
-      </p>
-
-      <h2 class="text-3xl font-bold mb-6">
-        Hasil dan Pembelajaran
-      </h2>
-
-      <p class="text-slate-300 leading-relaxed max-w-4xl">
-        Penelitian menunjukkan bahwa analisis ABC dapat digunakan
-        sebagai dasar untuk menentukan prioritas pengendalian
-        persediaan bahan baku. Kesamaan pola klasifikasi pada
-        kedua cabang memberikan gambaran bahwa prioritas
-        pengawasan dapat disusun berdasarkan struktur nilai
-        pemakaian bahan baku.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-6 mt-10">
-
-        <div class="bg-white/10 rounded-xl p-6">
-          <h3 class="font-bold text-lg mb-3">Kontribusi Proyek</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Memberikan dasar pengambilan keputusan dalam
-            menentukan bahan baku yang memerlukan perhatian
-            dan pengawasan lebih tinggi.
-          </p>
-        </div>
-
-        <div class="bg-white/10 rounded-xl p-6">
-          <h3 class="font-bold text-lg mb-3">Kompetensi yang Dikembangkan</h3>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            Pengolahan data persediaan, analisis kuantitatif,
-            klasifikasi ABC, penerapan prinsip Pareto,
-            dan penyusunan rekomendasi pengendalian.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- LIMITATIONS -->
-  <section class="py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-
-      <h2 class="text-2xl font-bold mb-5">
-        Batasan Penelitian
-      </h2>
-
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-6">
-        <ul class="list-disc pl-5 space-y-3 text-slate-700 leading-relaxed">
-          <li>
-            Periode pengamatan berbeda antara Cabang A (12 bulan)
-            dan Cabang B (5 bulan).
-          </li>
-          <li>
-            Klasifikasi hanya didasarkan pada nilai pemakaian
-            bahan baku dalam rupiah.
-          </li>
-          <li>
-            Frekuensi pemakaian, tingkat kekritisan, dan umur
-            simpan bahan belum dimasukkan ke dalam klasifikasi.
-          </li>
-          <li>
-            Rekomendasi pengendalian belum diuji secara langsung
-            dampaknya terhadap biaya persediaan.
-          </li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DOCUMENTATION GALLERY -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-
-      <p class="text-blue-600 font-semibold text-sm mb-3">
-        DOCUMENTATION
-      </p>
-
-      <h2 class="text-3xl font-bold">
-        Dokumentasi Penelitian
-      </h2>
-
-      <p class="text-slate-600 mt-3 mb-10">
-        Dokumentasi metodologi, hasil klasifikasi ABC,
-        diagram Pareto, serta pembahasan penelitian.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-          <img src="../assets/projects/pareto/01-metodologi-penelitian.png"
-               alt="Metodologi Penelitian"
-               class="w-full h-auto">
-          <p class="p-4 font-semibold">Metodologi Penelitian</p>
-        </div>
-
-        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-          <img src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png"
-               alt="Hasil Klasifikasi ABC"
-               class="w-full h-auto">
-          <p class="p-4 font-semibold">Hasil Klasifikasi ABC</p>
-        </div>
-
-        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-          <img src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png"
-               alt="Diagram Pareto dan Rekomendasi"
-               class="w-full h-auto">
-          <p class="p-4 font-semibold">Diagram Pareto dan Rekomendasi</p>
-        </div>
-
-        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-          <img src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png"
-               alt="Pembahasan dan Kesimpulan"
-               class="w-full h-auto">
-          <p class="p-4 font-semibold">Pembahasan dan Kesimpulan</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-slate-950 text-slate-400 py-8 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row
-                justify-between items-center gap-4">
-
-      <p class="text-sm">
-        © 2026 Indra — Industrial Engineering Portfolio
-      </p>
-
-      <a href="../index.html"
-         class="text-sm hover:text-white transition">
-        Kembali ke Halaman Utama ↑
-      </a>
-
+  </main>
+
+  <footer class="bg-navy text-slate-400 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>© 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio</p>
+      <p class="font-mono text-[11px] text-slate-400">Studi Kasus 03 — Analisis ABC UMKM XY</p>
     </div>
   </footer>
 
-  <script>
-    lucide.createIcons();
-  </script>
-
-<!-- DOKUMENTASI PROYEK PARETO -->
-<section class="py-16 px-6">
-  <div class="max-w-6xl mx-auto">
-    <div class="mb-8">
-      <p class="text-sm font-semibold text-blue-600 mb-2">
-        DOKUMENTASI
-      </p>
-      <h2 class="text-3xl font-bold text-gray-900">
-        Dokumentasi Analisis ABC
-      </h2>
-      <p class="text-gray-600 mt-3">
-        Dokumentasi proses penelitian, klasifikasi bahan baku,
-        analisis Pareto, serta rekomendasi pengendalian persediaan
-        pada UMKM XY.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/pareto/01-metodologi-penelitian.png"
-             alt="Metodologi Penelitian"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Metodologi Penelitian</p>
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar dokumentasi" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy/85 backdrop-blur-sm">
+    <div class="relative max-w-5xl w-full bg-white rounded-md overflow-hidden shadow-2xl border border-gray-300">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-gray-200 bg-paper">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate2">Pratinjau Dokumentasi</p>
+        <button id="lightboxClose" type="button" aria-label="Tutup pratinjau" class="px-2.5 py-1 rounded-sm text-sm font-semibold text-navy hover:bg-white border border-transparent hover:border-gray-300 transition">
+          Tutup ✕
+        </button>
       </div>
-
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/pareto/02-hasil-klasifikasi-abc.png"
-             alt="Hasil Klasifikasi ABC"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Hasil Klasifikasi ABC</p>
+      <div class="bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto p-4">
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
       </div>
-
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/pareto/03-diagram-pareto-dan-rekomendasi.png"
-             alt="Diagram Pareto dan Rekomendasi"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Diagram Pareto dan Rekomendasi</p>
-      </div>
-
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/pareto/04-pembahasan-dan-kesimpulan.png"
-             alt="Pembahasan dan Kesimpulan"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Pembahasan dan Kesimpulan</p>
-      </div>
+      <p id="lightboxCaption" class="px-5 py-3.5 text-sm text-slate2 border-t border-gray-200 bg-white"></p>
     </div>
   </div>
-</section>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || '';
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          openLightbox(btn.dataset.src, btn.dataset.caption, img ? img.alt : '');
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver(entries => {
+          const visible = entries.filter(en => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (!visible) return;
+          tocLinks.forEach(link => {
+            const active = link.getAttribute('href') === '#' + visible.target.id;
+            link.classList.toggle('bg-white', active);
+            link.classList.toggle('text-navy', active);
+            link.classList.toggle('font-semibold', active);
+            link.classList.toggle('border', active);
+            link.classList.toggle('border-gray-300', active);
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(s => io.observe(s));
+      }
+    })();
+  </script>
 
 </body>
 </html>

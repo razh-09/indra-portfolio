@@ -106,18 +106,36 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('modalOverlay').addEventListener('click', closeModal);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+  // Certificate lightbox preview
+  const certLightbox = document.getElementById('certLightbox');
+  if (certLightbox) {
+    const certImg = document.getElementById('certLightboxImg');
+    const certTitle = document.getElementById('certLightboxTitle');
+    const certMeta = document.getElementById('certLightboxMeta');
+    const closeCert = () => {
+      certLightbox.classList.add('hidden');
+      certLightbox.classList.remove('flex');
+      certImg.src = '';
+      document.body.style.overflow = '';
+    };
+    document.querySelectorAll('.cert-lightbox-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const thumb = btn.querySelector('img');
+        certImg.src = btn.dataset.src || '';
+        certImg.alt = thumb ? thumb.alt : (btn.dataset.title || 'Pratinjau sertifikat');
+        certTitle.textContent = btn.dataset.title || '';
+        certMeta.textContent = btn.dataset.meta || '';
+        certLightbox.classList.remove('hidden');
+        certLightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    document.getElementById('certLightboxClose').addEventListener('click', closeCert);
+    certLightbox.addEventListener('click', e => { if (e.target === certLightbox) closeCert(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !certLightbox.classList.contains('hidden')) closeCert(); });
+  }
+
   // Reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Replace YOUR_FORM_ID in the form action before enabling Formspree submissions.
-  document.getElementById('contactForm').addEventListener('submit', event => {
-    const form = event.currentTarget;
-    if (form.action.includes('YOUR_FORM_ID')) {
-      event.preventDefault();
-      const status = document.getElementById('formStatus');
-      status.textContent = 'Form belum aktif. Ganti YOUR_FORM_ID dengan ID Formspree Anda.';
-      status.classList.remove('hidden');
-    }
-  });
 });

@@ -1,285 +1,544 @@
-
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Studi kasus simulasi sistem antrean Pesona Laundry Express menggunakan ProModel.">
-    <title>Simulasi Antrean Laundry | Indra Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studi kasus rekayasa industri: simulasi sistem antrean Pesona Laundry Express menggunakan ProModel untuk evaluasi kapasitas fasilitas.">
+  <title>Studi Kasus 01 — Simulasi Antrean Pesona Laundry Express | Indra Portfolio</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#111827',
-                        accent: '#065F46',
-                        slate2: '#4B5563',
-                        paper: '#F4F4F0'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif']
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#111827',
+            accent: '#065F46',
+            slate2: '#4B5563',
+            paper: '#F4F4F0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
         }
-    </script>
+      }
+    }
+  </script>
 </head>
 
 <body class="antialiased bg-paper text-navy">
 
-    <header class="border-b border-slate-200 bg-white">
-        <div class="max-w-6xl mx-auto px-6 py-5">
-            <a href="../index.html"
-               class="text-sm font-semibold text-accent hover:underline">
-                ← Kembali ke Portfolio
-            </a>
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-300">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="../index.html#proyek" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Portofolio</span>
+      </a>
+      <span class="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-slate2">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        CASE STUDY 01 / 03
+      </span>
+      <a href="mrp-bengkel.html" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline shrink-0">
+        <span>Studi 02</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <!-- SECTION NAV -->
+    <nav aria-label="Navigasi bagian studi kasus" class="border-t border-gray-200 bg-paper/90">
+      <div class="max-w-6xl mx-auto px-5 flex items-center gap-1 overflow-x-auto py-2 text-xs font-mono whitespace-nowrap">
+        <a href="#overview" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">01 Overview</a>
+        <a href="#problem" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">02 Problem</a>
+        <a href="#objectives" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">03 Objectives</a>
+        <a href="#methodology" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">04 Methodology</a>
+        <a href="#results" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">05 Results</a>
+        <a href="#recommendations" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">06 Recommendations</a>
+        <a href="#lessons" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">07 Lessons</a>
+        <a href="#documentation" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">08 Dokumentasi</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero-grid border-b border-gray-300 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-navy bg-white/80 border border-gray-300 px-3 py-1.5 rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            ENGINEERING CASE STUDY · 01 / SIMULASI SISTEM
+          </p>
+          <h1 class="mt-6 font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] text-navy">
+            Simulasi Sistem Antrean Pesona Laundry Express
+          </h1>
+          <p class="mt-5 text-base md:text-lg text-slate2 leading-relaxed max-w-2xl">
+            Pemodelan aliran pelayanan menggunakan simulasi kejadian diskrit (ProModel) untuk membaca hambatan proses dan mengevaluasi skenario penambahan kapasitas mesin cuci serta pengering.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">ProModel</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Discrete Event Simulation</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Process Improvement</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-sm text-accent">Evaluasi Skenario</span>
+          </div>
         </div>
-    </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-16">
+        <!-- KEY METRICS STRIP -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Pesanan Selesai</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">8 → 16</p>
+            <p class="mt-1.5 text-xs text-slate2">Output simulasi (+100%)</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Waktu dalam Sistem</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-accent tabular-nums">169,72 → 141,52</p>
+            <p class="mt-1.5 text-xs text-slate2">Menit (−16,6% pada simulasi)</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Waktu Tertahan</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">67,64 → 47,32</p>
+            <p class="mt-1.5 text-xs text-slate2">Menit (penurunan pada simulasi)</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Kapasitas Fasilitas</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">2+1 → 3+2</p>
+            <p class="mt-1.5 text-xs text-slate2">Mesin cuci + pengering</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section class="max-w-3xl mb-16">
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-4">
-                Project Case Study / 01
+    <div class="max-w-6xl mx-auto px-5 py-14 md:py-20 space-y-16 md:space-y-20">
+
+      <!-- 01. PROJECT OVERVIEW -->
+      <section id="overview" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">01 / PROJECT OVERVIEW</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Ringkasan Proyek</h2>
+        </div>
+        <div class="md:col-span-8 space-y-6">
+          <div class="text-slate2 leading-relaxed space-y-4 text-[15px]">
+            <p>
+              Proyek ini mengkaji sistem pelayanan <strong>Pesona Laundry Express</strong> menggunakan pendekatan simulasi sistem kejadian diskrit (<em>Discrete Event Simulation</em>) pada perangkat lunak <strong>ProModel</strong>.
             </p>
-
-            <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
-                Simulasi Sistem Antrean Pesona Laundry Express
-            </h1>
-
-            <p class="text-lg text-slate-600 leading-relaxed mb-8">
-                Analisis sistem pelayanan menggunakan simulasi ProModel
-                untuk mengidentifikasi hambatan proses dan mengevaluasi
-                alternatif peningkatan kapasitas pelayanan.
+            <p>
+              Simulasi dipakai sebagai sarana eksperimen yang terukur untuk memahami aliran pesanan, membaca lokasi yang mengalami hambatan, dan membandingkan skenario penambahan kapasitas fasilitas sebelum keputusan operasional diambil.
             </p>
-
-            <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-white border rounded-full text-sm">ProModel</span>
-                <span class="px-4 py-2 bg-white border rounded-full text-sm">Discrete Event Simulation</span>
-                <span class="px-4 py-2 bg-white border rounded-full text-sm">Process Improvement</span>
-            </div>
-        </section>
-
-        <section class="grid md:grid-cols-2 gap-5 mb-16">
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200">
-                <p class="text-sm text-slate-500 mb-3">Pesanan selesai</p>
-                <p class="font-display text-3xl font-bold">8 → 16</p>
-                <p class="text-sm text-slate-500 mt-2">
-                    Peningkatan output simulasi sebesar 100%.
-                </p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200">
-                <p class="text-sm text-slate-500 mb-3">Waktu dalam sistem</p>
-                <p class="font-display text-3xl font-bold text-accent">
-                    169,72 → 141,52
-                </p>
-                <p class="text-sm text-slate-500 mt-2">
-                    Penurunan sebesar 16,6% berdasarkan output simulasi.
-                </p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200">
-                <p class="text-sm text-slate-500 mb-3">Waktu tertahan</p>
-                <p class="font-display text-3xl font-bold">
-                    67,64 → 47,32
-                </p>
-                <p class="text-sm text-slate-500 mt-2">
-                    Penurunan waktu tertahan dalam sistem.
-                </p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200">
-                <p class="text-sm text-slate-500 mb-3">Kapasitas mesin</p>
-                <p class="font-display text-3xl font-bold">2+1 → 3+2</p>
-                <p class="text-sm text-slate-500 mt-2">
-                    Mesin cuci dan mesin pengering.
-                </p>
-            </div>
-
-        </section>
-
-        <section class="grid md:grid-cols-3 gap-10 mb-16">
-
-            <div class="md:col-span-1">
-                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                    01 / Background
-                </p>
-                <h2 class="font-display text-2xl font-bold">
-                    Latar Belakang
-                </h2>
-            </div>
-
-            <div class="md:col-span-2 text-slate-600 leading-relaxed">
-                <p>
-                    Proyek ini berfokus pada analisis sistem pelayanan
-                    Pesona Laundry Express. Simulasi digunakan untuk
-                    memahami aliran proses, mengidentifikasi hambatan,
-                    dan mengevaluasi kemungkinan peningkatan kapasitas
-                    fasilitas pelayanan.
-                </p>
-            </div>
-
-        </section>
-
-        <section class="grid md:grid-cols-3 gap-10 mb-16">
-
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
             <div>
-                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                    02 / Method
-                </p>
-                <h2 class="font-display text-2xl font-bold">
-                    Metodologi
-                </h2>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Objek Kajian</p>
+              <p class="mt-1 font-semibold text-navy">Pesona Laundry Express</p>
             </div>
-
-            <div class="md:col-span-2">
-                <ol class="space-y-4 text-slate-600 leading-relaxed list-decimal pl-5">
-                    <li>Identifikasi sistem dan aliran pelayanan laundry.</li>
-                    <li>Pengumpulan data waktu proses dan aktivitas pelayanan.</li>
-                    <li>Pembuatan model simulasi menggunakan ProModel.</li>
-                    <li>Verifikasi dan validasi model.</li>
-                    <li>Pengujian skenario alternatif kapasitas fasilitas.</li>
-                    <li>Analisis perbandingan hasil simulasi.</li>
-                </ol>
-            </div>
-
-        </section>
-
-        <section class="grid md:grid-cols-3 gap-10 mb-16">
-
             <div>
-                <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                    03 / Improvement
-                </p>
-                <h2 class="font-display text-2xl font-bold">
-                    Skenario Usulan
-                </h2>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Bidang</p>
+              <p class="mt-1 font-semibold text-navy">Simulasi &amp; Sistem Antrean</p>
             </div>
-
-            <div class="md:col-span-2 text-slate-600 leading-relaxed">
-                <p class="mb-4">
-                    Skenario usulan meningkatkan kapasitas mesin cuci
-                    dari 2 menjadi 3 unit dan mesin pengering dari
-                    1 menjadi 2 unit, dengan jumlah operator tetap
-                    sebanyak 3 orang.
-                </p>
-
-                <p>
-                    Perubahan ini ditujukan untuk mengurangi hambatan
-                    proses dan meningkatkan jumlah pesanan yang dapat
-                    diselesaikan dalam periode simulasi.
-                </p>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Perangkat Lunak</p>
+              <p class="mt-1 font-semibold text-navy">ProModel</p>
             </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Sumber Daya Awal</p>
+              <p class="mt-1 font-semibold text-navy">2 Cuci · 1 Pengering · 3 Operator</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Skenario Usulan</p>
+              <p class="mt-1 font-semibold text-navy">3 Cuci · 2 Pengering · 3 Operator</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Status Kajian</p>
+              <p class="mt-1 font-semibold text-accent">Evaluasi Skenario (Simulasi)</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        </section>
+      <hr class="border-gray-300">
 
-        <section class="bg-white border border-slate-200 rounded-2xl p-7 md:p-10 mb-16">
+      <!-- 02. PROBLEM IDENTIFICATION -->
+      <section id="problem" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">02 / PROBLEM IDENTIFICATION</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Identifikasi Masalah</h2>
+        </div>
+        <div class="md:col-span-8 space-y-5 text-[15px] text-slate2 leading-relaxed">
+          <p>
+            Pada kondisi awal (baseline), kapasitas peralatan utama terdiri dari <strong>2 unit mesin cuci</strong> dan <strong>1 unit mesin pengering</strong> dengan dukungan <strong>3 orang operator</strong>. Dalam dokumentasi <em>Output Viewer</em> kondisi aktual, terlihat adanya waktu menunggu yang signifikan dalam alur pelayanan pelanggan.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Waktu Menunggu Tinggi</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Rata-rata waktu pesanan dalam sistem tercatat <strong class="text-navy">169,72 menit</strong>, dengan waktu operasi <strong class="text-navy">102,08 menit</strong> dan waktu tertahan sebesar <strong class="text-navy">67,64 menit</strong>.
+              </p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Beban Stasiun Utama</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Grafik <em>Single Capacity Location States</em> baseline menunjukkan stasiun <strong class="text-navy">Mesin Cuci</strong> dan <strong class="text-navy">Pengeringan Pakaian</strong> didominasi status operasi, sementara area <strong class="text-navy">Kasir</strong> dan <strong class="text-navy">Pintu Masuk</strong> menunjukkan proporsi waktu tunggu.
+              </p>
+            </div>
+          </div>
+          <p>
+            Tanpa pemodelan aliran sistem, perubahan kapasitas fasilitas sulit dievaluasi dampaknya terhadap jumlah pesanan selesai maupun waktu tunggu secara objektif.
+          </p>
+        </div>
+      </section>
 
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                04 / Evaluation
+      <hr class="border-gray-300">
+
+      <!-- 03. PROJECT OBJECTIVES -->
+      <section id="objectives" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">03 / PROJECT OBJECTIVES</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Tujuan Proyek</h2>
+        </div>
+        <div class="md:col-span-8">
+          <ul class="space-y-3 text-[15px] text-slate2 leading-relaxed">
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T1</span>
+              <span>Memetakan aliran proses dan memodelkan kondisi aktual sistem pelayanan Pesona Laundry Express di ProModel.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T2</span>
+              <span>Mengidentifikasi indikasi hambatan (<em>bottleneck</em>) melalui indikator output simulasi, waktu dalam sistem, waktu tertahan, dan status stasiun kerja.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T3</span>
+              <span>Mengevaluasi skenario alternatif penambahan kapasitas mesin cuci dan pengering untuk membandingkan kinerja terhadap model kondisi eksisting.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 04. METHODOLOGY -->
+      <section id="methodology" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">04 / METHODOLOGY</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Metodologi Simulasi</h2>
+          <p class="mt-3 text-sm text-slate2 leading-relaxed">
+            Tahapan pemodelan terstruktur dari pengamatan aliran proses hingga perbandingan skenario usulan.
+          </p>
+        </div>
+        <div class="md:col-span-8">
+          <ol class="grid sm:grid-cols-2 gap-4">
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">01</span>
+              <h3 class="mt-2 font-bold text-navy">Identifikasi Sistem &amp; Aliran Pelayanan</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Memahami urutan stasiun layanan mulai dari pintu masuk, kasir, pencucian, pengeringan, penyetrikaan, hingga pengemasan dan keluar.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">02</span>
+              <h3 class="mt-2 font-bold text-navy">Pengumpulan Data Proses</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mencatat waktu proses dan aktivitas pelayanan yang menjadi masukan model simulasi.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">03</span>
+              <h3 class="mt-2 font-bold text-navy">Pembuatan Model di ProModel</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Menyusun lokasi, entitas pelanggan, kapasitas fasilitas, serta jalur perpindahan antarstasiun.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">04</span>
+              <h3 class="mt-2 font-bold text-navy">Verifikasi &amp; Validasi Model</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Memeriksa kesesuaian logika model dan membandingkan indikator keluaran simulasi dengan pengamatan aktual.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">05</span>
+              <h3 class="mt-2 font-bold text-navy">Pengujian Skenario Alternatif</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Menguji penambahan kapasitas menjadi 3 mesin cuci dan 2 mesin pengering dengan jumlah operator tetap 3 orang.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">06</span>
+              <h3 class="mt-2 font-bold text-navy">Analisis Perbandingan Output</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Membandingkan total pesanan selesai, waktu dalam sistem, dan waktu tertahan antara kondisi awal dan skenario usulan.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 05. ANALYSIS & RESULTS -->
+      <section id="results" class="scroll-mt-32 space-y-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">05 / ANALYSIS &amp; RESULTS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Analisis &amp; Perbandingan Hasil Simulasi</h2>
+          <p class="mt-3 text-[15px] text-slate2 leading-relaxed">
+            Tabel berikut merangkum perbandingan indikator kinerja antara kondisi eksisting dan skenario usulan berdasarkan output simulasi yang terdokumentasi.
+          </p>
+        </div>
+
+        <div class="bg-white border border-gray-300 rounded-md overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-paper border-b border-gray-300 font-mono text-[11px] uppercase tracking-wider text-slate2">
+                <tr>
+                  <th class="px-5 py-4">Indikator Kinerja</th>
+                  <th class="px-5 py-4">Eksisting (2 Cuci + 1 Pengering)</th>
+                  <th class="px-5 py-4">Skenario Usulan (3 Cuci + 2 Pengering)</th>
+                  <th class="px-5 py-4">Perubahan Simulasi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 tabular-nums">
+                <tr>
+                  <td class="px-5 py-4 font-semibold text-navy">Pesanan selesai (<em>Total Exits</em>)</td>
+                  <td class="px-5 py-4 text-slate2">8 pesanan</td>
+                  <td class="px-5 py-4 font-semibold text-navy">16 pesanan</td>
+                  <td class="px-5 py-4 font-mono text-xs font-semibold text-accent">+8 pesanan (+100%)</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-semibold text-navy">Rata-rata waktu dalam sistem</td>
+                  <td class="px-5 py-4 text-slate2">169,72 menit</td>
+                  <td class="px-5 py-4 font-semibold text-navy">141,52 menit</td>
+                  <td class="px-5 py-4 font-mono text-xs font-semibold text-accent">−28,20 menit (−16,6%)</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-semibold text-navy">Rata-rata waktu tertahan</td>
+                  <td class="px-5 py-4 text-slate2">67,64 menit</td>
+                  <td class="px-5 py-4 font-semibold text-navy">47,32 menit</td>
+                  <td class="px-5 py-4 font-mono text-xs font-semibold text-accent">−20,32 menit</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-semibold text-navy">Rata-rata waktu operasi (baseline)</td>
+                  <td class="px-5 py-4 text-slate2">102,08 menit</td>
+                  <td class="px-5 py-4 text-slate2">Tidak tercantum pada ringkasan</td>
+                  <td class="px-5 py-4 text-slate2">—</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-4 font-semibold text-navy">Jumlah operator</td>
+                  <td class="px-5 py-4 text-slate2">3 orang</td>
+                  <td class="px-5 py-4 text-slate2">3 orang</td>
+                  <td class="px-5 py-4 font-mono text-xs text-slate2">Tetap</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white border border-gray-300 rounded-md p-6">
+            <h3 class="font-bold text-navy text-lg">Pembacaan Output Kondisi Eksisting</h3>
+            <p class="mt-3 text-sm text-slate2 leading-relaxed">
+              Dari tampilan <em>Output Viewer</em> ProModel pada kondisi baseline, pelanggan (entitas) menghabiskan sekitar 60% waktu dalam operasi dan sisanya tertahan menunggu. Pada grafik status lokasi berkapasitas tunggal, <strong>Mesin Cuci</strong> dan <strong>Pengeringan Pakaian</strong> beroperasi dengan porsi waktu operasi yang dominan, sehingga penambahan kapasitas difokuskan pada kedua fasilitas tersebut.
             </p>
-
-            <h2 class="font-display text-2xl font-bold mb-5">
-                Evaluasi dan Keterbatasan
-            </h2>
-
-            <p class="text-slate-600 leading-relaxed">
-                Model menunjukkan hasil yang lebih baik pada beberapa
-                indikator setelah perubahan kapasitas. Namun, hasil
-                validasi waktu dalam sistem masih menunjukkan
-                perbedaan yang perlu diperhatikan. Oleh karena itu,
-                hasil simulasi digunakan sebagai evaluasi skenario
-                dan bukan sebagai jaminan kinerja aktual.
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-md p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-800">Keterbatasan &amp; Catatan Validasi</p>
+            <h3 class="mt-1 font-bold text-navy text-lg">Evaluasi Model Sebelum Implementasi</h3>
+            <p class="mt-2 text-sm text-slate2 leading-relaxed">
+              Meskipun skenario usulan menunjukkan perbaikan indikator pada simulasi, <strong>hasil validasi waktu dalam sistem masih menunjukkan perbedaan</strong> yang perlu diperhatikan. Karena itu, hasil studi ini merupakan evaluasi skenario berbasis model, <strong>bukan klaim bahwa perubahan telah diterapkan</strong> ataupun jaminan kinerja aktual di lapangan.
             </p>
+          </div>
+        </div>
+      </section>
 
-        </section>
+      <hr class="border-gray-300">
 
-<section class="mb-16">
+      <!-- 06. RECOMMENDATIONS -->
+      <section id="recommendations" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">06 / RECOMMENDATIONS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Rekomendasi Usulan</h2>
+        </div>
+        <div class="md:col-span-8 space-y-4">
+          <div class="bg-white border-l-4 border-accent border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <h3 class="font-bold text-navy">1. Pertimbangkan Penambahan Kapasitas Mesin Secara Bertahap</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Skenario penambahan 1 unit mesin cuci (menjadi 3 unit) dan 1 unit mesin pengering (menjadi 2 unit) dengan 3 operator tetap layak dipertimbangkan sebagai opsi peningkatan kapasitas berdasarkan hasil simulasi.
+            </p>
+          </div>
+          <div class="bg-white border-l-4 border-navy border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <h3 class="font-bold text-navy">2. Perbaiki Validasi Model dan Kaji Kelayakan Biaya</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Sebelum keputusan investasi peralatan dijalankan, perbedaan pada validasi waktu dalam sistem perlu ditinjau ulang bersama analisis kelayakan biaya, ruang lantai produksi, serta beban kerja operator.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-slate2 pt-1">
+            Catatan: Rekomendasi di atas merupakan usulan hasil studi kasus dan belum diimplementasikan di Pesona Laundry Express.
+          </p>
+        </div>
+      </section>
 
-    <div class="mb-8">
-        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-            05 / Project Documentation
+      <hr class="border-gray-300">
+
+      <!-- 07. LESSONS LEARNED -->
+      <section id="lessons" class="scroll-mt-32 bg-navy text-white rounded-md p-7 md:p-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">07 / LESSONS LEARNED</p>
+        <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold">Pembelajaran &amp; Refleksi Rekayasa</h2>
+        <div class="mt-7 grid md:grid-cols-3 gap-6">
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Berpikir Berbasis Sistem</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Memahami bahwa antrean pelanggan di satu titik dapat dipengaruhi oleh kapasitas dan keterkaitan beberapa stasiun kerja dalam satu alur layanan.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Pentingnya Validasi Model</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Output simulasi yang membaik belum cukup untuk mengambil keputusan nyata tanpa memeriksa selisih validasi dan batasan asumsi yang dipakai.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Kompetensi yang Diterapkan</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Pemetaan aliran proses, pemodelan kejadian diskrit di ProModel, pembacaan status sumber daya, serta perbandingan skenario kuantitatif.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. DOCUMENTATION GALLERY -->
+      <section id="documentation" class="scroll-mt-32">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">08 / DOCUMENTATION</p>
+            <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Dokumentasi Simulasi ProModel</h2>
+            <p class="mt-2 text-sm text-slate2 leading-relaxed max-w-2xl">
+              Klik gambar mana pun untuk memperbesar dan melihat detail model serta grafik keluaran.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/laundry/output-existing.png" data-caption="Layout Kondisi Eksisting — 2 mesin cuci dan 1 mesin pengering sebelum perubahan kapasitas.">
+              <img src="../assets/projects/laundry/output-existing.png" alt="Layout simulasi ProModel kondisi eksisting dengan 2 mesin cuci dan 1 mesin pengering" class="w-full h-64 object-contain p-3 transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Gambar 1 · Eksisting</p>
+              <h3 class="mt-1 font-bold text-navy">Layout Kondisi Eksisting</h3>
+              <p class="mt-1.5 text-sm text-slate2">Model tata letak awal di ProModel dengan 2 mesin cuci dan 1 mesin pengering sebelum penambahan kapasitas.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/laundry/layout-existing.png" data-caption="Output Viewer Kondisi Eksisting — Data aktual baseline: Total Exits 8,00, Average Time in System 169,72 menit, Average Time in Operation 102,08 menit.">
+              <img src="../assets/projects/laundry/layout-existing.png" alt="Tangkapan layar Output Viewer ProModel kondisi aktual baseline Pesona Laundry Express" class="w-full h-64 object-contain p-3 transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Gambar 2 · Baseline Output</p>
+              <h3 class="mt-1 font-bold text-navy">Output Viewer Kondisi Eksisting</h3>
+              <p class="mt-1.5 text-sm text-slate2">Scoreboard baseline (8 pesanan selesai; 169,72 menit dalam sistem; 102,08 menit operasi) serta grafik status entitas dan lokasi.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="md:col-span-2 bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/laundry/layout-proposed.png" data-caption="Layout Skenario Usulan — Penambahan kapasitas menjadi 3 mesin cuci dan 2 mesin pengering dengan jumlah operator tetap 3 orang.">
+              <img src="../assets/projects/laundry/layout-proposed.png" alt="Layout simulasi ProModel skenario usulan dengan 3 mesin cuci dan 2 mesin pengering" class="w-full max-h-[460px] object-contain p-4 transition duration-300 group-hover:scale-[1.01]" loading="lazy">
+              <span class="absolute bottom-3 right-3 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Gambar 3 · Skenario Usulan</p>
+              <h3 class="mt-1 font-bold text-navy">Layout Skenario Usulan</h3>
+              <p class="mt-1.5 text-sm text-slate2">Model setelah penambahan kapasitas menjadi 3 unit mesin cuci dan 2 unit mesin pengering untuk menguji peningkatan output simulasi.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="mt-4 text-xs text-slate2">
+          Keterangan: Judul dan penjelasan gambar di atas disesuaikan dengan isi visual masing-masing tangkapan layar (nama file asli pada folder aset tetap dipertahankan).
         </p>
-        <h2 class="font-display text-3xl font-bold mb-3">
-            Dokumentasi Simulasi
-        </h2>
-        <p class="text-slate-600 leading-relaxed max-w-2xl">
-            Dokumentasi proses pemodelan dan pengujian skenario
-            sistem pelayanan Pesona Laundry Express menggunakan ProModel.
-        </p>
-    </div>
+      </section>
 
-    <div class="grid md:grid-cols-2 gap-6">
-
-        <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <img
-                src="../assets/projects/laundry/layout-existing.png"
-                alt="Layout simulasi kondisi existing"
-                class="w-full h-64 object-contain bg-slate-100 p-3"
-                loading="lazy"
-            >
-            <figcaption class="p-5">
-                <h3 class="font-bold mb-2">Layout Existing</h3>
-                <p class="text-sm text-slate-500">
-                    Model sistem awal sebelum penambahan kapasitas fasilitas.
-                </p>
-            </figcaption>
-        </figure>
-
-        <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <img
-                src="../assets/projects/laundry/output-existing.png"
-                alt="Output simulasi kondisi existing"
-                class="w-full h-64 object-contain bg-slate-100 p-3"
-                loading="lazy"
-            >
-            <figcaption class="p-5">
-                <h3 class="font-bold mb-2">Output Existing</h3>
-                <p class="text-sm text-slate-500">
-                    Hasil pengamatan model pada kondisi awal.
-                </p>
-            </figcaption>
-        </figure>
-
-        <figure class="md:col-span-2 bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <img
-                src="../assets/projects/laundry/layout-proposed.png"
-                alt="Layout simulasi kondisi usulan"
-                class="w-full max-h-[500px] object-contain bg-slate-100 p-4"
-                loading="lazy"
-            >
-            <figcaption class="p-5">
-                <h3 class="font-bold mb-2">Layout Proposed</h3>
-                <p class="text-sm text-slate-500">
-                    Model setelah penambahan kapasitas mesin cuci
-                    dan mesin pengering.
-                </p>
-            </figcaption>
-        </figure>
+      <!-- CASE STUDY NAVIGATION -->
+      <div class="border-t border-gray-300 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <a href="../index.html#proyek" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+          <span aria-hidden="true">←</span> Kembali melihat seluruh proyek
+        </a>
+        <a href="mrp-bengkel.html" class="inline-flex items-center gap-2 bg-navy hover:bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition">
+          Studi Kasus 02: MRP Bengkel Las M99 <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
     </div>
+  </main>
 
-</section>
+  <footer class="bg-navy text-slate-400 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>© 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio</p>
+      <p class="font-mono text-[11px] text-slate-400">Studi Kasus 01 — Simulasi Antrean</p>
+    </div>
+  </footer>
 
-        <footer class="border-t border-slate-200 pt-8">
-            <a href="../index.html"
-               class="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
-                ← Kembali melihat seluruh proyek
-            </a>
-            <p class="text-sm text-slate-400 mt-5">
-                © 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio
-            </p>
-        </footer>
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar dokumentasi" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy/85 backdrop-blur-sm">
+    <div class="relative max-w-5xl w-full bg-white rounded-md overflow-hidden shadow-2xl border border-gray-300">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-gray-200 bg-paper">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate2">Pratinjau Dokumentasi</p>
+        <button id="lightboxClose" type="button" aria-label="Tutup pratinjau" class="px-2.5 py-1 rounded-sm text-sm font-semibold text-navy hover:bg-white border border-transparent hover:border-gray-300 transition">
+          Tutup ✕
+        </button>
+      </div>
+      <div class="bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto p-4">
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
+      </div>
+      <p id="lightboxCaption" class="px-5 py-3.5 text-sm text-slate2 border-t border-gray-200 bg-white"></p>
+    </div>
+  </div>
 
-    </main>
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || '';
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          openLightbox(btn.dataset.src, btn.dataset.caption, img ? img.alt : '');
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver(entries => {
+          const visible = entries.filter(en => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (!visible) return;
+          tocLinks.forEach(link => {
+            const active = link.getAttribute('href') === '#' + visible.target.id;
+            link.classList.toggle('bg-white', active);
+            link.classList.toggle('text-navy', active);
+            link.classList.toggle('font-semibold', active);
+            link.classList.toggle('border', active);
+            link.classList.toggle('border-gray-300', active);
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(s => io.observe(s));
+      }
+    })();
+  </script>
 
 </body>
 </html>

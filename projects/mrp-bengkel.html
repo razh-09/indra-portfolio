@@ -1,328 +1,622 @@
-
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Studi kasus penerapan Material Requirements Planning pada Bengkel Las M99.">
-    <title>MRP Bengkel Las M99 | Indra Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Studi kasus rekayasa industri: perencanaan kebutuhan material (MRP) dan perbandingan lot sizing L4L, EOQ, serta POQ pada Bengkel Las M99.">
+  <title>Studi Kasus 02 — Perencanaan MRP Bengkel Las M99 | Indra Portfolio</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: '#111827',
-                        accent: '#065F46',
-                        paper: '#F4F4F0'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif']
-                    }
-                }
-            }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#111827',
+            accent: '#065F46',
+            slate2: '#4B5563',
+            paper: '#F4F4F0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
         }
-    </script>
+      }
+    }
+  </script>
 </head>
 
 <body class="antialiased bg-paper text-navy">
 
-<header class="border-b border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-5">
-        <a href="../index.html" class="text-sm font-semibold text-accent hover:underline">
-            ← Kembali ke Portfolio
-        </a>
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-300">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="../index.html#proyek" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Portofolio</span>
+      </a>
+      <span class="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-slate2">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        CASE STUDY 02 / 03
+      </span>
+      <a href="pareto-bakery.html" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-accent hover:underline shrink-0">
+        <span>Studi 03</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
-</header>
+    <!-- SECTION NAV -->
+    <nav aria-label="Navigasi bagian studi kasus" class="border-t border-gray-200 bg-paper/90">
+      <div class="max-w-6xl mx-auto px-5 flex items-center gap-1 overflow-x-auto py-2 text-xs font-mono whitespace-nowrap">
+        <a href="#overview" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">01 Overview</a>
+        <a href="#problem" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">02 Problem</a>
+        <a href="#objectives" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">03 Objectives</a>
+        <a href="#methodology" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">04 Methodology</a>
+        <a href="#results" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">05 Results</a>
+        <a href="#recommendations" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">06 Recommendations</a>
+        <a href="#lessons" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">07 Lessons</a>
+        <a href="#documentation" class="toc-link px-2.5 py-1 rounded-sm text-slate2 hover:text-navy hover:bg-white transition">08 Dokumentasi</a>
+      </div>
+    </nav>
+  </header>
 
-<main class="max-w-6xl mx-auto px-6 py-16">
+  <main>
 
     <!-- HERO -->
-    <section class="max-w-3xl mb-16">
-        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-4">
-            Project Case Study / 02
-        </p>
-
-        <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+    <section class="hero-grid border-b border-gray-300 py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-3xl">
+          <p class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-widest uppercase text-navy bg-white/80 border border-gray-300 px-3 py-1.5 rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            ENGINEERING CASE STUDY · 02 / PERENCANAAN PERSEDIAAN
+          </p>
+          <h1 class="mt-6 font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] text-navy">
             Perencanaan Kebutuhan Material Bengkel Las M99
-        </h1>
-
-        <p class="text-lg text-slate-600 leading-relaxed mb-8">
-            Penerapan Material Requirements Planning (MRP) untuk
-            merencanakan kebutuhan material dan mengevaluasi biaya
-            persediaan menggunakan beberapa teknik lot sizing.
-        </p>
-
-        <div class="flex flex-wrap gap-3">
-            <span class="px-4 py-2 bg-white border rounded-full text-sm">Material Requirements Planning</span>
-            <span class="px-4 py-2 bg-white border rounded-full text-sm">Inventory Control</span>
-            <span class="px-4 py-2 bg-white border rounded-full text-sm">Lot Sizing</span>
+          </h1>
+          <p class="mt-5 text-base md:text-lg text-slate2 leading-relaxed max-w-2xl">
+            Penerapan <em>Material Requirements Planning</em> (MRP) dan evaluasi tiga teknik <em>lot sizing</em> (L4L, EOQ, POQ) untuk menentukan jumlah serta jadwal pemesanan bahan baku secara terukur.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">MRP</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Inventory Control</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-white border border-gray-300 rounded-sm text-navy">Lot Sizing (L4L · EOQ · POQ)</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-sm text-accent">Evaluasi Perencanaan</span>
+          </div>
         </div>
+
+        <!-- KEY METRICS STRIP -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Penurunan Biaya POQ</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-accent tabular-nums">24,2%</p>
+            <p class="mt-1.5 text-xs text-slate2">Dibanding kondisi eksisting</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Selisih Total Biaya</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">Rp68.840</p>
+            <p class="mt-1.5 text-xs text-slate2">Rp284.940 → Rp216.100</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Frekuensi Pesan</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy tabular-nums">6 → 4</p>
+            <p class="mt-1.5 text-xs text-slate2">Kali pesan (Eksisting ke POQ)</p>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Kejadian Stockout</p>
+            <p class="mt-2 font-display text-2xl md:text-3xl font-bold text-accent tabular-nums">3 → 0</p>
+            <p class="mt-1.5 text-xs text-slate2">Berdasarkan hasil perencanaan</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- KEY METRICS -->
-    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+    <div class="max-w-6xl mx-auto px-5 py-14 md:py-20 space-y-16 md:space-y-20">
 
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-            <p class="text-sm text-slate-500 mb-3">Pengurangan biaya</p>
-            <p class="font-display text-3xl font-bold text-accent">24,2%</p>
-            <p class="text-sm text-slate-500 mt-2">Dibandingkan kondisi eksisting.</p>
+      <!-- 01. PROJECT OVERVIEW -->
+      <section id="overview" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">01 / PROJECT OVERVIEW</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Ringkasan Proyek</h2>
         </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-            <p class="text-sm text-slate-500 mb-3">Penghematan biaya</p>
-            <p class="font-display text-2xl font-bold">Rp68.840</p>
-            <p class="text-sm text-slate-500 mt-2">Berdasarkan perhitungan laporan.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-            <p class="text-sm text-slate-500 mb-3">Frekuensi pemesanan</p>
-            <p class="font-display text-3xl font-bold">6 → 4</p>
-            <p class="text-sm text-slate-500 mt-2">Kondisi eksisting ke POQ.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-            <p class="text-sm text-slate-500 mb-3">Kejadian stockout</p>
-            <p class="font-display text-3xl font-bold text-accent">3 → 0</p>
-            <p class="text-sm text-slate-500 mt-2">Berdasarkan hasil perencanaan.</p>
-        </div>
-
-    </section>
-
-    <!-- BACKGROUND -->
-    <section class="grid md:grid-cols-3 gap-10 mb-16">
-        <div>
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                01 / Background
-            </p>
-            <h2 class="font-display text-2xl font-bold">Latar Belakang</h2>
-        </div>
-
-        <div class="md:col-span-2 text-slate-600 leading-relaxed">
+        <div class="md:col-span-8 space-y-6">
+          <div class="text-slate2 leading-relaxed space-y-4 text-[15px]">
             <p>
-                Proyek ini membahas perencanaan persediaan bahan baku
-                pada Bengkel Las M99. Perencanaan kebutuhan material
-                diperlukan untuk membantu menentukan jumlah dan waktu
-                pemesanan agar kebutuhan produksi dapat dipenuhi
-                dengan biaya persediaan yang lebih efisien.
+              Studi kasus ini menganalisis perencanaan persediaan bahan baku pada <strong>Bengkel Las M99</strong> dengan metode <em>Material Requirements Planning</em> (MRP). Tujuannya adalah menerjemahkan jadwal produksi produk akhir menjadi kebutuhan material bersih dan jadwal pemesanan (<em>Planned Order Release</em>) yang efisien.
             </p>
-        </div>
-    </section>
-
-    <!-- MATERIAL -->
-    <section class="grid md:grid-cols-3 gap-10 mb-16">
-        <div>
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                02 / Scope
+            <p>
+              Ruang lingkup kajian mencakup <strong>2 jenis produk</strong> (pagar besi dan teralis jendela/kanopi) dengan <strong>4 bahan baku utama</strong> dalam horizon perencanaan <strong>3 minggu (2–23 November 2026)</strong> menggunakan periode mingguan.
             </p>
-            <h2 class="font-display text-2xl font-bold">Ruang Lingkup</h2>
-        </div>
-
-        <div class="md:col-span-2">
-            <p class="text-slate-600 leading-relaxed mb-5">
-                Objek penelitian mencakup perencanaan material untuk
-                produk pagar besi dan teralis jendela/kanopi.
-            </p>
-
-            <div class="grid sm:grid-cols-2 gap-3">
-                <div class="bg-white border rounded-xl p-4">Besi hollow</div>
-                <div class="bg-white border rounded-xl p-4">Plat besi</div>
-                <div class="bg-white border rounded-xl p-4">Elektroda las</div>
-                <div class="bg-white border rounded-xl p-4">Cat dasar</div>
+          </div>
+          <div class="bg-white border border-gray-300 rounded-md p-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Objek Kajian</p>
+              <p class="mt-1 font-semibold text-navy">Bengkel Las M99</p>
             </div>
-        </div>
-    </section>
-
-    <!-- METHOD -->
-    <section class="grid md:grid-cols-3 gap-10 mb-16">
-        <div>
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                03 / Method
-            </p>
-            <h2 class="font-display text-2xl font-bold">Metodologi MRP</h2>
-        </div>
-
-        <div class="md:col-span-2">
-            <p class="text-slate-600 leading-relaxed mb-5">
-                Perencanaan dilakukan melalui tahapan utama Material
-                Requirements Planning:
-            </p>
-
-            <ol class="space-y-3 list-decimal pl-5 text-slate-600 leading-relaxed">
-                <li>Menyusun Master Production Schedule (MPS).</li>
-                <li>Menyusun Bill of Materials (BOM).</li>
-                <li>Melakukan perhitungan kebutuhan bersih (netting).</li>
-                <li>Menentukan ukuran lot pemesanan (lot sizing).</li>
-                <li>Menentukan waktu pemesanan (offsetting).</li>
-                <li>Membandingkan total biaya persediaan setiap metode.</li>
-            </ol>
-
-            <div class="flex flex-wrap gap-3 mt-6">
-                <span class="bg-white border rounded-lg px-4 py-2 text-sm">L4L</span>
-                <span class="bg-white border rounded-lg px-4 py-2 text-sm">EOQ</span>
-                <span class="bg-white border rounded-lg px-4 py-2 text-sm">POQ</span>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Produk yang Dikaji</p>
+              <p class="mt-1 font-semibold text-navy">Pagar besi &amp; teralis jendela/kanopi</p>
             </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Horizon Perencanaan</p>
+              <p class="mt-1 font-semibold text-navy">3 Minggu (2–23 Nov 2026)</p>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-2">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">4 Bahan Baku yang Dianalisis</p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 bg-paper border border-gray-300 rounded-sm text-navy">Besi hollow</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 bg-paper border border-gray-300 rounded-sm text-navy">Plat besi</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 bg-paper border border-gray-300 rounded-sm text-navy">Elektroda las</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 bg-paper border border-gray-300 rounded-sm text-navy">Cat dasar</span>
+              </div>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate2">Status Kajian</p>
+              <p class="mt-1 font-semibold text-accent">Evaluasi Perencanaan</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- COST COMPARISON -->
-    <section class="mb-16">
-        <div class="mb-8">
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                04 / Quantitative Results
-            </p>
-            <h2 class="font-display text-3xl font-bold mb-3">
-                Perbandingan Biaya Persediaan
-            </h2>
-            <p class="text-slate-600">
-                Perbandingan kondisi eksisting dengan metode POQ.
-            </p>
+      <hr class="border-gray-300">
+
+      <!-- 02. PROBLEM IDENTIFICATION -->
+      <section id="problem" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">02 / PROBLEM IDENTIFICATION</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Identifikasi Masalah</h2>
+        </div>
+        <div class="md:col-span-8 space-y-5 text-[15px] text-slate2 leading-relaxed">
+          <p>
+            Pengadaan bahan baku pada bengkel las perlu mengikuti kebutuhan pesanan produk akhir, posisi stok awal, dan <em>lead time</em> pemasok. Tanpa penjadwalan kebutuhan bersih yang sistematis, perencanaan pemesanan menghadapi risiko kekurangan bahan maupun total biaya persediaan yang tinggi.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Risiko Stockout</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Pada kondisi eksisting selama periode kajian, tercatat <strong class="text-navy">3 kejadian stockout</strong> sehingga kebutuhan produksi tidak selalu terpenuhi tepat waktu.
+              </p>
+            </div>
+            <div class="bg-white border border-gray-300 rounded-md p-5">
+              <p class="font-mono text-xs font-semibold text-accent uppercase tracking-wider">Beban Biaya Pemesanan</p>
+              <p class="mt-2 text-sm text-slate2 leading-relaxed">
+                Dengan frekuensi pemesanan <strong class="text-navy">6 kali</strong>, biaya pesan mencapai <strong class="text-navy">Rp250.000</strong> dari total biaya persediaan <strong class="text-navy">Rp284.940</strong> — porsi dominan sebesar 87,7% terhadap total biaya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 03. PROJECT OBJECTIVES -->
+      <section id="objectives" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">03 / PROJECT OBJECTIVES</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Tujuan Proyek</h2>
+        </div>
+        <div class="md:col-span-8">
+          <ul class="space-y-3 text-[15px] text-slate2 leading-relaxed">
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T1</span>
+              <span>Menyusun <em>Master Production Schedule</em> (MPS) dan <em>Bill of Materials</em> (BOM) berjenjang berdasarkan data pesanan produk selama 3 minggu.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T2</span>
+              <span>Menghitung kebutuhan bersih material dan jadwal pemesanan menggunakan metode MRP dengan tiga teknik <em>lot sizing</em>: <strong>L4L</strong>, <strong>EOQ</strong>, dan <strong>POQ</strong>.</span>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-4 flex items-start gap-3.5">
+              <span class="font-mono text-xs font-bold text-accent bg-emerald-50 border border-emerald-200 rounded-sm px-2 py-1 shrink-0">T3</span>
+              <span>Membandingkan total biaya persediaan, frekuensi pemesanan, dan kejadian <em>stockout</em> antara kondisi eksisting dan tiap alternatif MRP.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 04. METHODOLOGY -->
+      <section id="methodology" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">04 / METHODOLOGY</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Metodologi MRP</h2>
+          <p class="mt-3 text-sm text-slate2 leading-relaxed">
+            Mengacu pada alur standar MRP: masukan (MPS, BOM, <em>Inventory Master File</em>) → pengolahan (<em>Explosion, Netting, Lotting, Offsetting</em>) → keluaran (<em>Planned Order Release</em>).
+          </p>
+        </div>
+        <div class="md:col-span-8">
+          <ol class="grid sm:grid-cols-2 gap-4">
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">01</span>
+              <h3 class="mt-2 font-bold text-navy">Identifikasi Masalah</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Observasi alur produksi serta wawancara bersama pemilik bengkel untuk memahami pola pemesanan dan kendala stok.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">02</span>
+              <h3 class="mt-2 font-bold text-navy">Pengumpulan Data</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mencatat data pesanan, kebutuhan material (BOM), stok awal, biaya pesan, biaya simpan, dan <em>lead time</em> pemasok.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">03</span>
+              <h3 class="mt-2 font-bold text-navy">Penyusunan MPS dan BOM</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Mengolah pesanan 3 minggu menjadi jadwal produksi mingguan (MPS) dan struktur kebutuhan bahan berjenjang (BOM).</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">04</span>
+              <h3 class="mt-2 font-bold text-navy">Pengolahan MRP</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Menjalankan <em>Explosion</em>, <em>Netting</em>, <em>Lotting</em> (L4L, EOQ, POQ), dan <em>Offsetting</em> berdasarkan <em>lead time</em>.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">05</span>
+              <h3 class="mt-2 font-bold text-navy">Analisis Biaya</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Membandingkan biaya pesan, biaya simpan, total biaya persediaan, dan kejadian <em>stockout</em> tiap metode terhadap kondisi eksisting.</p>
+            </li>
+            <li class="bg-white border border-gray-300 rounded-md p-5">
+              <span class="font-mono text-xs font-bold text-accent">06</span>
+              <h3 class="mt-2 font-bold text-navy">Kesimpulan dan Saran</h3>
+              <p class="mt-1.5 text-sm text-slate2 leading-relaxed">Menjawab rumusan masalah dan menyusun rekomendasi implementasi sesuai kondisi operasional bengkel.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <hr class="border-gray-300">
+
+      <!-- 05. ANALYSIS & RESULTS -->
+      <section id="results" class="scroll-mt-32 space-y-10">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">05 / ANALYSIS &amp; RESULTS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Analisis &amp; Perbandingan Biaya Persediaan</h2>
+          <p class="mt-3 text-[15px] text-slate2 leading-relaxed">
+            Seluruh angka di bawah ini diambil langsung dari hasil perhitungan MRP pada laporan penelitian (slide 13–14).
+          </p>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <!-- TABLE 1: OVERALL COMPARISON -->
+        <div>
+          <h3 class="font-bold text-navy text-lg mb-3">A. Perbandingan Keseluruhan Metode terhadap Kondisi Eksisting</h3>
+          <div class="bg-white border border-gray-300 rounded-md overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left">
-                    <thead class="bg-slate-100">
-                        <tr>
-                            <th class="p-5">Komponen Biaya</th>
-                            <th class="p-5">Eksisting</th>
-                            <th class="p-5">MRP-POQ</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        <tr>
-                            <td class="p-5">Biaya pemesanan</td>
-                            <td class="p-5">Rp250.000</td>
-                            <td class="p-5">Rp150.000</td>
-                        </tr>
-                        <tr>
-                            <td class="p-5">Biaya penyimpanan</td>
-                            <td class="p-5">Rp34.940</td>
-                            <td class="p-5">Rp66.100</td>
-                        </tr>
-                        <tr class="font-bold bg-slate-50">
-                            <td class="p-5">Total biaya</td>
-                            <td class="p-5">Rp284.940</td>
-                            <td class="p-5 text-accent">Rp216.100</td>
-                        </tr>
-                    </tbody>
-                </table>
+              <table class="w-full text-sm text-left">
+                <thead class="bg-paper border-b border-gray-300 font-mono text-[11px] uppercase tracking-wider text-slate2">
+                  <tr>
+                    <th class="px-5 py-3.5">Metode</th>
+                    <th class="px-4 py-3.5 text-right">Pesan (kali)</th>
+                    <th class="px-4 py-3.5 text-right">Biaya Pesan</th>
+                    <th class="px-4 py-3.5 text-right">Biaya Simpan</th>
+                    <th class="px-4 py-3.5 text-right">Total TC</th>
+                    <th class="px-4 py-3.5 text-right">Selisih (Hemat)</th>
+                    <th class="px-4 py-3.5 text-right">Stockout</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 tabular-nums">
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">Eksisting</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">6</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp250.000</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp34.940</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">Rp284.940</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">—</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-amber-700">3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">MRP – L4L</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">8</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp300.000</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp7.095</td>
+                    <td class="px-4 py-3.5 text-right text-navy">Rp307.095</td>
+                    <td class="px-4 py-3.5 text-right font-mono text-xs text-slate2">−Rp22.155 (−7,8%)</td>
+                    <td class="px-4 py-3.5 text-right text-accent font-semibold">0</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">MRP – EOQ</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">6</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp250.000</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">Rp127.995</td>
+                    <td class="px-4 py-3.5 text-right text-navy">Rp377.995</td>
+                    <td class="px-4 py-3.5 text-right font-mono text-xs text-slate2">−Rp93.055 (−32,7%)</td>
+                    <td class="px-4 py-3.5 text-right text-accent font-semibold">0</td>
+                  </tr>
+                  <tr class="bg-emerald-50/70">
+                    <td class="px-5 py-3.5 font-bold text-accent">MRP – POQ</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">4</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">Rp150.000</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">Rp66.100</td>
+                    <td class="px-4 py-3.5 text-right font-bold text-accent">Rp216.100</td>
+                    <td class="px-4 py-3.5 text-right font-mono text-xs font-bold text-accent">+Rp68.840 (24,2%)</td>
+                    <td class="px-4 py-3.5 text-right font-bold text-accent">0</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+          </div>
         </div>
-    </section>
 
-    <!-- ANALYSIS -->
-    <section class="grid md:grid-cols-3 gap-10 mb-16">
+        <!-- TABLE 2: PER-MATERIAL BREAKDOWN -->
         <div>
-            <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-                05 / Analysis
-            </p>
-            <h2 class="font-display text-2xl font-bold">Hasil Analisis</h2>
+          <h3 class="font-bold text-navy text-lg mb-3">B. Rincian Total Biaya per Bahan Baku (Rp)</h3>
+          <div class="bg-white border border-gray-300 rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-paper border-b border-gray-300 font-mono text-[11px] uppercase tracking-wider text-slate2">
+                  <tr>
+                    <th class="px-5 py-3.5">Bahan Baku</th>
+                    <th class="px-4 py-3.5 text-right">Eksisting</th>
+                    <th class="px-4 py-3.5 text-right">L4L</th>
+                    <th class="px-4 py-3.5 text-right">EOQ</th>
+                    <th class="px-4 py-3.5 text-right">POQ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 tabular-nums">
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">Besi hollow</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">101.850</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">81.425</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">120.375</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-accent">67.550</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">Plat besi</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">124.800</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">124.800</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">184.800</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-accent">91.200</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">Elektroda las</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-navy">27.240</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">50.320</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">35.720</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-accent">27.400</td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-3.5 font-semibold text-navy">Cat dasar</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">31.050</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">50.550</td>
+                    <td class="px-4 py-3.5 text-right text-slate2">37.100</td>
+                    <td class="px-4 py-3.5 text-right font-semibold text-accent">29.950</td>
+                  </tr>
+                  <tr class="bg-paper font-bold">
+                    <td class="px-5 py-3.5 text-navy">Total</td>
+                    <td class="px-4 py-3.5 text-right text-navy">284.940</td>
+                    <td class="px-4 py-3.5 text-right text-navy">307.095</td>
+                    <td class="px-4 py-3.5 text-right text-navy">377.995</td>
+                    <td class="px-4 py-3.5 text-right text-accent">216.100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="mt-3 text-xs text-slate2 leading-relaxed">
+            Catatan ketelitian data: POQ menghasilkan biaya terendah di antara seluruh metode MRP (L4L, EOQ, POQ) pada keempat bahan baku, serta lebih rendah daripada kondisi eksisting pada 3 dari 4 bahan baku. Khusus <em>elektroda las</em>, biaya POQ (Rp27.400) sedikit lebih tinggi Rp160 dibanding kondisi eksisting (Rp27.240), tetapi tetap menghindari kejadian <em>stockout</em>.
+          </p>
         </div>
 
-        <div class="md:col-span-2 text-slate-600 leading-relaxed space-y-4">
-            <p>
-                Berdasarkan perbandingan total biaya persediaan,
-                metode Period Order Quantity (POQ) menghasilkan
-                biaya terendah dibandingkan kondisi eksisting.
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white border border-gray-300 rounded-md p-6">
+            <h3 class="font-bold text-navy text-lg">Mengapa POQ Lebih Ekonomis?</h3>
+            <p class="mt-3 text-sm text-slate2 leading-relaxed">
+              Berdasarkan dokumentasi slide penelitian, biaya pemesanan (<strong>Rp25.000–Rp60.000</strong>) lebih besar dibandingkan biaya menahan kebutuhan Minggu 3 (<strong>Rp2.080–Rp26.400</strong>). Akibatnya, penggabungan jadwal pemesanan pada POQ menurunkan frekuensi pesan dari 6 menjadi 4 kali dan memangkas total biaya sebesar <strong>Rp68.840 (24,2%)</strong> dibanding kondisi eksisting.
             </p>
-
-            <p>
-                Total biaya persediaan pada kondisi eksisting sebesar
-                Rp284.940, sedangkan metode POQ menghasilkan total
-                biaya Rp216.100.
+          </div>
+          <div class="bg-amber-50/70 border border-amber-200 rounded-md p-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-800">Batasan Penelitian</p>
+            <h3 class="mt-1 font-bold text-navy text-lg">Asumsi &amp; Cakupan Data</h3>
+            <p class="mt-2 text-sm text-slate2 leading-relaxed">
+              Perhitungan menggunakan estimasi data dan periode perencanaan pendek selama <strong>3 minggu (2–23 November 2026)</strong>. Hasil ini merupakan evaluasi perencanaan berdasarkan asumsi yang tercatat, <strong>bukan klaim bahwa metode POQ telah diterapkan</strong> atau menjamin penghematan aktual pada seluruh periode operasional bengkel.
             </p>
-
-            <p>
-                Dengan demikian, terdapat selisih biaya sebesar
-                Rp68.840 atau sekitar 24,2%. Hasil ini menunjukkan
-                bahwa POQ menjadi alternatif yang lebih ekonomis
-                berdasarkan data dan periode perencanaan penelitian.
-            </p>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- LIMITATIONS -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-7 md:p-10 mb-16">
-        <p class="text-sm font-bold tracking-widest text-accent uppercase mb-3">
-            06 / Limitations
-        </p>
+      <hr class="border-gray-300">
 
-        <h2 class="font-display text-2xl font-bold mb-5">
-            Batasan Penelitian
-        </h2>
+      <!-- 06. RECOMMENDATIONS -->
+      <section id="recommendations" class="scroll-mt-32 grid md:grid-cols-12 gap-8 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">06 / RECOMMENDATIONS</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Rekomendasi Usulan</h2>
+        </div>
+        <div class="md:col-span-8 space-y-4">
+          <div class="bg-white border-l-4 border-accent border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <h3 class="font-bold text-navy">1. Uji Penerapan Lot Sizing POQ pada Jadwal Pemesanan</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Gunakan teknik <em>Period Order Quantity</em> (POQ) sebagai acuan penjadwalan pemesanan untuk menekan biaya pesan tanpa meningkatkan risiko kekurangan bahan.
+            </p>
+          </div>
+          <div class="bg-white border-l-4 border-navy border-y border-r border-y-gray-300 border-r-gray-300 rounded-r-md p-5">
+            <h3 class="font-bold text-navy">2. Dokumentasikan MPS, BOM, dan Stok Secara Rutin</h3>
+            <p class="mt-1.5 text-sm text-slate2 leading-relaxed">
+              Pencatatan pesanan, posisi stok awal, dan <em>lead time</em> pemasok yang konsisten dibutuhkan agar perhitungan <em>Planned Order Release</em> dapat dievaluasi pada periode berikutnya yang lebih panjang.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-slate2 pt-1">
+            Catatan: Rekomendasi di atas merupakan usulan dari hasil penelitian 3 minggu dan belum diklaim telah diterapkan pada operasional Bengkel Las M99.
+          </p>
+        </div>
+      </section>
 
-        <p class="text-slate-600 leading-relaxed">
-            Data penelitian menggunakan estimasi dan periode
-            perencanaan tiga minggu. Oleh karena itu, hasil perhitungan
-            merupakan evaluasi berdasarkan asumsi dan data yang
-            digunakan dalam penelitian, bukan jaminan penghematan
-            aktual pada seluruh periode operasional bengkel.
-        </p>
-    </section>
+      <hr class="border-gray-300">
 
-    <footer class="border-t border-slate-200 pt-8">
-        <a href="../index.html" class="font-semibold text-accent hover:underline">
-            ← Kembali melihat seluruh proyek
+      <!-- 07. LESSONS LEARNED -->
+      <section id="lessons" class="scroll-mt-32 bg-navy text-white rounded-md p-7 md:p-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-300">07 / LESSONS LEARNED</p>
+        <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold">Pembelajaran &amp; Refleksi Rekayasa</h2>
+        <div class="mt-7 grid md:grid-cols-3 gap-6">
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Trade-off Biaya Pesan &amp; Simpan</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Memahami bahwa memesan terlalu sering (L4L) menaikkan biaya pesan, sedangkan ukuran lot terlalu besar (EOQ) melonjakkan biaya simpan pada horizon pendek.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Pentingnya Pemeriksaan per Item</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Melihat total biaya agregat saja tidak cukup; pemeriksaan per bahan baku mengungkap perbedaan kecil seperti pada <em>elektroda las</em>.
+            </p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-md p-5">
+            <h3 class="font-bold text-white">Kompetensi yang Diterapkan</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Penyusunan MPS &amp; BOM, perhitungan MRP (<em>netting, lotting, offsetting</em>), evaluasi biaya persediaan, serta penyajian analisis kuantitatif.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. DOCUMENTATION GALLERY -->
+      <section id="documentation" class="scroll-mt-32">
+        <div class="mb-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent">08 / DOCUMENTATION</p>
+          <h2 class="mt-2 font-display text-2xl md:text-3xl font-bold text-navy">Dokumentasi Penelitian MRP</h2>
+          <p class="mt-2 text-sm text-slate2 leading-relaxed max-w-2xl">
+            Klik gambar mana pun untuk memperbesar dan memeriksa detail diagram alur serta tabel perbandingan biaya.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/mrp/alur-mrp.png" data-caption="Alur Material Requirements Planning (MRP): input MPS, BOM, dan Inventory Master File melalui Explosion, Netting, Lotting, dan Offsetting menuju Planned Order Release.">
+              <img src="../assets/projects/mrp/alur-mrp.png" alt="Diagram alur proses Material Requirements Planning (MRP)" class="w-full aspect-video object-cover object-center transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Slide 05 / 15</p>
+              <h3 class="mt-1 font-bold text-navy">Alur MRP</h3>
+              <p class="mt-1.5 text-sm text-slate2">Kerangka input, proses perhitungan MRP (L4L, EOQ, POQ), dan output <em>Planned Order Release</em>.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/mrp/metodologi-penelitian.png" data-caption="Tahapan penelitian MRP pada Bengkel Las M99 — ruang lingkup 2 produk, 4 bahan baku, horizon 3 minggu (2–23 November 2026).">
+              <img src="../assets/projects/mrp/metodologi-penelitian.png" alt="Diagram tahapan metodologi penelitian MRP Bengkel Las M99" class="w-full aspect-video object-cover object-center transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Slide 06 / 15</p>
+              <h3 class="mt-1 font-bold text-navy">Metodologi Penelitian</h3>
+              <p class="mt-1.5 text-sm text-slate2">Enam langkah pelaksanaan kajian mulai dari identifikasi masalah hingga kesimpulan dan saran.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/mrp/perbandingan-biaya-per-bahan.png" data-caption="Perbandingan total biaya persediaan per bahan baku antara Eksisting, L4L, EOQ, dan POQ.">
+              <img src="../assets/projects/mrp/perbandingan-biaya-per-bahan.png" alt="Grafik dan tabel perbandingan biaya persediaan per bahan baku" class="w-full aspect-video object-cover object-center transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Slide 13 / 15</p>
+              <h3 class="mt-1 font-bold text-navy">Perbandingan Biaya per Bahan</h3>
+              <p class="mt-1.5 text-sm text-slate2">Grafik batang total biaya serta rincian biaya untuk besi hollow, plat besi, elektroda las, dan cat dasar.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="bg-white border border-gray-300 rounded-md overflow-hidden flex flex-col">
+            <button type="button" class="lightbox-trigger group relative block w-full bg-slate-100 border-b border-gray-200 overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent" data-src="../assets/projects/mrp/hasil-utama-perbandingan.png" data-caption="Ringkasan hasil utama perbandingan kondisi eksisting dan metode MRP (L4L, EOQ, POQ) pada Bengkel Las M99.">
+              <img src="../assets/projects/mrp/hasil-utama-perbandingan.png" alt="Ringkasan hasil utama perbandingan kondisi eksisting dan MRP POQ" class="w-full aspect-video object-cover object-center transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+              <span class="absolute bottom-2.5 right-2.5 font-mono text-[10px] font-semibold uppercase tracking-wider bg-navy/80 text-white px-2.5 py-1 rounded-sm">Perbesar ↗</span>
+            </button>
+            <figcaption class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-accent">Slide 14 / 15</p>
+              <h3 class="mt-1 font-bold text-navy">Hasil Utama Perbandingan</h3>
+              <p class="mt-1.5 text-sm text-slate2">Ikhtisar selisih biaya Rp68.840 (24,2%), frekuensi pesan 6 → 4 kali, dan kejadian stockout 3 → 0.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CASE STUDY NAVIGATION -->
+      <div class="border-t border-gray-300 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <a href="laundry.html" class="inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-accent transition">
+          <span aria-hidden="true">←</span> Studi Kasus 01: Simulasi Antrean Laundry
         </a>
+        <a href="pareto-bakery.html" class="inline-flex items-center gap-2 bg-navy hover:bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition">
+          Studi Kasus 03: Analisis ABC UMKM XY <span aria-hidden="true">→</span>
+        </a>
+      </div>
 
-        <p class="text-sm text-slate-400 mt-5">
-            © 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio
-        </p>
-    </footer>
-
-</main>
-
-<!-- DOKUMENTASI PROYEK -->
-<section class="py-16 px-6">
-  <div class="max-w-6xl mx-auto">
-    <div class="mb-8">
-      <p class="text-sm font-semibold text-blue-600 mb-2">DOKUMENTASI</p>
-      <h2 class="text-3xl font-bold text-gray-900">
-        Dokumentasi Penelitian
-      </h2>
-      <p class="text-gray-600 mt-3">
-        Dokumentasi proses perencanaan kebutuhan material
-        menggunakan metode Material Requirements Planning (MRP).
-      </p>
     </div>
+  </main>
 
-    <div class="grid md:grid-cols-2 gap-6">
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/mrp/alur-mrp.png"
-             alt="Alur MRP"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Alur MRP</p>
-      </div>
+  <footer class="bg-navy text-slate-400 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>© 2026 Indra Zulfan Yahya · Industrial Engineering Portfolio</p>
+      <p class="font-mono text-[11px] text-slate-400">Studi Kasus 02 — MRP Bengkel Las M99</p>
+    </div>
+  </footer>
 
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/mrp/metodologi-penelitian.png"
-             alt="Metodologi Penelitian"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Metodologi Penelitian</p>
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar dokumentasi" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy/85 backdrop-blur-sm">
+    <div class="relative max-w-5xl w-full bg-white rounded-md overflow-hidden shadow-2xl border border-gray-300">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-gray-200 bg-paper">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate2">Pratinjau Dokumentasi</p>
+        <button id="lightboxClose" type="button" aria-label="Tutup pratinjau" class="px-2.5 py-1 rounded-sm text-sm font-semibold text-navy hover:bg-white border border-transparent hover:border-gray-300 transition">
+          Tutup ✕
+        </button>
       </div>
-
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/mrp/perbandingan-biaya-per-bahan.png"
-             alt="Perbandingan Biaya per Bahan"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Perbandingan Biaya per Bahan</p>
+      <div class="bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto p-4">
+        <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
       </div>
-
-      <div class="rounded-xl overflow-hidden shadow-lg">
-        <img src="../assets/projects/mrp/hasil-utama-perbandingan.png"
-             alt="Hasil Utama Perbandingan"
-             class="w-full h-auto">
-        <p class="p-4 font-semibold">Hasil Utama Perbandingan</p>
-      </div>
+      <p id="lightboxCaption" class="px-5 py-3.5 text-sm text-slate2 border-t border-gray-200 bg-white"></p>
     </div>
   </div>
-</section>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+
+      function openLightbox(src, caption, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || '';
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.lightbox-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          openLightbox(btn.dataset.src, btn.dataset.caption, img ? img.alt : '');
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox(); });
+
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver(entries => {
+          const visible = entries.filter(en => en.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (!visible) return;
+          tocLinks.forEach(link => {
+            const active = link.getAttribute('href') === '#' + visible.target.id;
+            link.classList.toggle('bg-white', active);
+            link.classList.toggle('text-navy', active);
+            link.classList.toggle('font-semibold', active);
+            link.classList.toggle('border', active);
+            link.classList.toggle('border-gray-300', active);
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        sections.forEach(s => io.observe(s));
+      }
+    })();
+  </script>
 
 </body>
 </html>
