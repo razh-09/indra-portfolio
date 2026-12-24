@@ -1,7 +1,8 @@
-body { background: #F4F4F0; color: #111827; font-family: 'Inter', system-ui, sans-serif; }
-h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
-.font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-.font-mono { font-family: 'IBM Plex Mono', monospace; }
+html { font-family: 'Geist', sans-serif; }
+body { background: #F4F4F0; color: #111827; font-family: 'Geist', sans-serif; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Geist', sans-serif; }
+input, button, select, textarea { font-family: inherit; }
+.font-sans, .font-display, .font-mono { font-family: 'Geist', sans-serif; }
 .section-texture { position: relative; isolation: isolate; overflow: hidden; }
 .section-texture > .max-w-6xl,
 .section-texture > .max-w-4xl { position: relative; z-index: 1; }
@@ -32,7 +33,7 @@ h1, h2, h3, h4 { font-family: 'Space Grotesk', system-ui, sans-serif; }
   top: -.08em;
   right: clamp(1rem, 5vw, 4rem);
   color: #111827;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist', sans-serif;
   font-size: clamp(7rem, 22vw, 18rem);
   font-weight: 700;
   line-height: .8;
